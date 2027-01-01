@@ -1,0 +1,583 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Nonlinear Transgression-Tower Cases of Carlsson's (1986) Rank Conjecture Hold},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Nonlinear Transgression-Tower Cases of Carlsson's Rank Conjecture]{Nonlinear Transgression-Tower Cases of Carlsson's (1986) Rank Conjecture Hold}
+\author{Dave Goel}
+\subjclass[2020]{Primary 55P91; Secondary 14C17, 14F20, 20J06}
+\keywords{Carlsson rank conjecture, Halperin toral rank conjecture, elementary abelian p-groups, Borel spectral sequence, Koszul complex, Weak Lefschetz theorem, Eagon--Northcott complex}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25867539}{January 1, 2027, 13:45 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GJHZK.LNBKD}{mathpreprints.org/GJHZK.LNBKD}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $p\ge 3$ be an odd prime, $h\ge 4$, and $E=(\mathbb Z/p)^h$ act freely on a connected nonempty finite $E$-CW complex $X$ with ordinary mod-$p$ cohomology $M=H^*(X;k)$ over $k=\overline{\mathbb F}_p$. Carlsson's (1986) rank conjecture predicts $\dim_k M\ge 2^h$ without dimension, Poincar\'e duality, or trivial-action hypotheses. Across the higher-codimension Chow-obstruction program at odd transgression degrees $n=2d_0-1\ge 1$ ($D_n=pd_0$), three structural barriers have obstructed any genuinely multi-stage nonlinear Carlsson rank theorem for nontrivial $E$-actions ($b_{\max}\ge 1$): (i) multi-stage derived cyclic perfection on the zero locus $V(P_1,\ldots,P_s)$ of lower transgressions required a global $kE$-equivariant splitting $M=\Lambda_k(y_1,\ldots,y_s)\otimes_k\overline M$ and a single global torsion annihilator $\eta$; (ii) eliminating components of $\mathcal Z_i=\{y\in U_i:H^*(M,m_y)\ne 0\}$ over $V(P_1,\ldots,P_s)$ required $V(P_1,\ldots,P_s)$ to contain a large $k$-linear subspace $V_{\mathrm{iso}}$ and failed at divisible degrees $p\mid d_0$; and (iii) flat-perturbation norm-image Chern bounds $0\le N_j\le\binom{t_1}{j}(p-1)^j$ were known only on projective spaces $\mathbb P(V)$, blocking degree-independent, $p$-independent linear thresholds ($n<2.89\,B$) on curved complete intersections $Q\subseteq\mathbb P(V(P_1,\ldots,P_s))$.
+
+We resolve all three barriers simultaneously via four self-contained mechanisms requiring no $kE$-splitting of $M$, no linear subspaces in $V(P_1,\ldots,P_s)$ or $\mathcal Z_i$, no single-stage Borel vanishing, and no $p\nmid d_0$ hypothesis:
+(1) \emph{exterior-filtration Koszul descent}, using the $kE$-equivariant $\mathfrak m_{\Lambda_1}$-adic filtration on $H^*(E;M)[\eta^{-1}]$, Carlson's Koszul complex $K(F_1,\ldots,F_s)$, Rickard's singularity-category equivalence, and Carlson's rank-variety tensor-product theorem to prove localized derived nilpotence and global cyclic perfection directly on the unquotiented complex $D_S=(M\otimes_k S,m_z)$ outside the multi-stage bad locus $W_{\mathrm{bad}}^{(s)}$ (already yielding $\sigma=h$ and $\dim_k M\ge 2^h$ for all $h\ge 1$ in the multi-stage trivial-norm case $b_{\max}=0$ without $kE$-splitting);
+(2) \emph{double-nonlinear tangent smoothing}, proving $\operatorname{codim}_{Q\times Y}(\operatorname{Sing}(\mathcal H_{Q,Y}))\ge\Delta_{Y,Q}=r_{L,Q}-c$ for every odd prime $p\ge 3$ and every $d_0\ge 1$ (including all $p\mid d_0$) on products $Q\times Y$ of arbitrary-degree smooth projective varieties and yielding exact $\ell$-adic Weak Lefschetz/K\"unneth injections on $2q$-th \'etale cohomology ($H_1=-H_2/D_n$);
+(3) a \emph{curved flat-perturbation bound}, using an Eagon--Northcott flat determinantal perturbation on general hyperplane cuts of $Q$ to prove $\mathrm{cl}_Q(f_*(c_j(\widetilde E_1^\vee)\cap[\widetilde Q]))=N_j H_1^j$ with $N_0=1$ and $0\le N_j\le\binom{t_1}{j}(p-1)^j$ completely independent of $\deg(Q)$ without assuming $\mathrm{CH}^j(Q)=\mathbb Z H_1^j$; and
+(4) sign-reinforcement elimination at all odd $n\ge 1$ (when $D'^{d-n}\in\{0,k\}$) together with a \emph{rational reciprocal root sieve}, collapsing the exponential elimination threshold $n>2p^{B-1}$ to the prime-independent linear threshold $n>n^*(t_1)$ (automatic whenever $n\ge 2.89\,B$, where $b_j\le B$) for smooth-in-codimension arbitrary-degree nonlinear complete intersections $Z=V(G_1,\ldots,G_c)$ over arbitrary-degree nonlinear lower transgressions across all $d_0\ge 1$ (with exact $\delta_p^{1/a}$ and $\delta^{1/a}$ bounds for $a\ge 2,p\mid\delta$ and smooth $b_{2r}=1$ varieties). Inducting across a nonlinear transgression tower $n_1<\cdots<n_m$ with $r_{i_m}\ge h-3$ gives $c_{i_q}\ge r_{i_q}-r_{i_{q-1}}$ at every stage, $\sigma\ge h-3$, and $\dim_k M\ge 2^h$. The unrestricted odd-prime topological Carlsson conjecture remains open.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/GJHZK.LNBKD}{mathpreprints.org/GJHZK.LNBKD} and \href{https://github.com/david44hello/paper_carlsson_rank_conjecture_nonlinear_towers/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 13:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25867539}{doi:10.5281/zenodo.25867539} (latest \href{https://doi.org/10.5281/zenodo.25867538}{25867538}) \textperiodcentered{} \href{https://github.com/david44hello/paper_carlsson_rank_conjecture_nonlinear_towers/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_carlsson_rank_conjecture_nonlinear_towers/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Let $p\ge 3$ be an odd prime, $k=\overline{\mathbb F}_p$, $h\ge 4$, and $E=(\mathbb Z/p)^h$ act freely on a connected nonempty finite $E$-CW complex $X$ with ordinary mod-$p$ cohomology $M=H^*(X;k)$. Carlsson's (1986) rank conjecture \cite{Car} (the mod-$p$ counterpart of Halperin's toral rank conjecture \cite{Hal}) asserts that $\dim_k M\ge 2^h$ without dimension, Poincar\'e duality, or trivial-action assumptions. At $p=2$, the conjecture was proved by VandeBogert \cite{VB}. At odd primes $p$, Iyengar and Walker \cite{IW} disproved the purely algebraic analogue for finite free $kE$-complexes in all ranks $h\ge 8$, while R\"uping and Stephan \cite{RS} proved those algebraic counterexamples are topologically nonrealizable; low-rank topological cases ($h=4$, and $h=5$ with Poincar\'e duality) were settled by Peng and Wu \cite{PW4,PW5}.
+
+In the higher-codimension Chow-obstruction program initiated in \cite{Goel26BoundedNorms} (building on \cite{Goel26ABI,Goel26OddP}) and extended in \cite{Goel26PolyDeg,Goel26Schubert,Goel26VectorSieve,Goel26SuppCodim,Goel26DivDeg,Goel26SubH3}, one extracts transgressive exterior sequences from the Borel spectral sequence $E_r(X)\Rightarrow H^*(X/E;k)$ via \cite[Theorem~3.1]{Goel26BoundedNorms}, obtaining $\dim_k M\ge 2^h$ whenever $\sigma=\min_{i\ge 0}(r_i+\sum_{j>i}c_j)\ge h-3$. At a single odd transgression degree $n=2d_0-1\ge 1$ ($D_n=pd_0$), \cite{Goel26SuppCodim} replaced global ordinary Borel vanishing $d_2=\cdots=d_n=0$ by lower-differential support-codimension vanishing $w_0=\operatorname{codim}_{\mathbb A^h_k}(W_{<n+1}(X))\ge 1$, while \cite{Goel26SubH3} introduced two-factor sign-reinforcement elimination and $p$-independent linear degree bounds on linear subspaces. However, three fundamental barriers have obstructed any genuinely multi-stage nonlinear Carlsson rank theorem for nontrivial $E$-actions ($b_{\max}\ge 1$):
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{The $kE$-splitting and single-annihilator barriers in multi-stage cyclic perfection:} When lower odd classes $y_1,\ldots,y_s$ transgress nontrivially ($d_{n_a+1}(y_a)=F_a$), $w_0=0$ and single-stage cyclic perfection fails. Descending derived cyclic perfection onto the zero locus $V(P_1,\ldots,P_s)$ via the quotient $\overline M=M/\mathfrak m_{\Lambda_1}M$ required a global $kE$-equivariant splitting $M=\Lambda_1\otimes_k\overline M$ (which fails for general nontrivial $E$-actions even when $M$ is free over $\Lambda_1$) and a single global torsion annihilator $\eta\in P_{\mathrm{poly}}$.
+\item \emph{The linear-subspace ($V_{\mathrm{iso}}$) and $p\nmid d_0$ barriers on $V(P_1,\ldots,P_s)$:} As soon as lower transgressions have degrees $n_a\ge 3$ ($d_a=(n_a+1)/2\ge 2$), the reduced zero locus $W_{\mathrm{CI}}=V(F_1^{\mathrm{red}},\ldots,F_s^{\mathrm{red}})\subseteq\mathbb A^h_k$ is a \emph{nonlinear} complete intersection that need contain no large linear subspace $V_{\mathrm{iso}}$ (and no lines at all when $d_a$ is large). Moreover, single-factor smoothness and $\ell$-adic Weak Lefschetz on $\{Q_y(u)=0\}\subset\mathbb P(V)_K$ strictly required $p\nmid d_0$ \cite[Theorem~15.2 and Remark~15.3]{Goel26BoundedNorms}, and every prior Chow-obstruction elimination required a projective space $\mathbb P(V)$ in the $u$-factor.
+\item \emph{The projective-space restriction in flat-perturbation Chern bounds:} The universal norm-image Chern bounds $0\le N_j\le\binom{t_1}{j}(p-1)^j$ of \cite[Theorem~17.1]{Goel26BoundedNorms} relied on cutting $\mathbb P(V)$ by a general $j$-plane $L\cong\mathbb P^j$ and pushing forward in $\mathrm{CH}^j(\mathbb P(V))=\mathbb Z H_1^j$. On a curved complete intersection $Q\subset\mathbb P^{h-1}$ of degree $\deg(Q)\ge 2$, $\mathrm{CH}^j(Q)$ need not be cyclic and $Q$ contains no $j$-planes.
+\end{enumerate}
+
+\paragraph{Overview of results.}
+This paper is completely self-contained on top of \cite{Goel26BoundedNorms,Goel26SuppCodim} (with \cite{Goel26ABI,Goel26OddP,Goel26PolyDeg,Goel26Schubert,Goel26VectorSieve,Goel26DivDeg,Goel26SubH3} cited contextually; in particular, the present paper lifts the two-factor sign-reinforcement and $p$-independent linear bounds of \cite{Goel26SubH3} from linear subspaces to arbitrary-degree curved complete intersections and non-split multi-stage nonlinear transgression towers across all $p\mid d_0$) and standard intersection theory, \'etale cohomology, commutative algebra, and modular representation theory \cite{Benson,DeligneSGA7,EagonNorthcott,Fulton,GrothendieckSGA2,Hartshorne,Jouanolou,Milne,Rickard}. It resolves all three barriers simultaneously:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Section~\ref{sec:nonsplit} (Non-split multi-stage Koszul perfection and support-codimension localization):} Theorem~\ref{ci:nonsplit} uses the $kE$-equivariant $\mathfrak m_{\Lambda_1}$-adic filtration on $H^*(E;M)[\eta^{-1}]$ (with snake-lemma regularity transfer and the $(-1)^q$ differential sign on $\Lambda_1^q\otimes_k\overline H_\eta$), Carlson's Koszul complex $K(F_1,\ldots,F_s)\in D^b(kE)$, Rickard's singularity-category equivalence, and Carlson's rank-variety tensor-product theorem to prove derived nilpotence $(\eta F_z)^a=0$ on $K(F_1,\ldots,F_s)\otimes_k D_S$ directly on the unquotiented complex $D_S=(M\otimes_k S,m_z)$, with \emph{zero} $kE$-splitting assumption on $M$. Defining the multi-stage bad locus $W_{\mathrm{bad}}^{(s)}:=\bigcap_{\eta\text{ adm.}}V(\widetilde\eta)\cap V(P_1,\ldots,P_s)$, Noetherian local-to-global descent via \cite[Lemma~5.1]{Goel26BoundedNorms} establishes global cyclic perfection of $D_R|_\Lambda$ (and every $kE$-equivariant direct summand $D'|_{\Omega'}$) on any locally closed affine $\Omega'\subseteq(Q\times Y)\setminus(\mathcal H_{Q,Y}\cup(W_{\mathrm{bad}}^{(s)}\times Y))$ for arbitrary projective $Q\subseteq\mathbb P(V(P_1,\ldots,P_s))$. Corollary~\ref{nonsplit:apps} deduces $\sigma=h$ and $\dim_k M\ge 2^h$ (all $h\ge 1$) for multi-stage trivial-norm spaces without $kE$-splitting and transfers cyclic-model rank bounds across multi-stage spectral sequences.
+\item \textbf{Section~\ref{sec:double-nl} (Double-nonlinear $Q\times Y$ tangent-space smoothness, $\ell$-adic Weak Lefschetz, and degree-independent flat-perturbation Chern bounds):} Lemma~\ref{dbl:jac} and Theorem~\ref{dbl:wl} prove that on $X_{Q,Y}=Q\times Y$ for \emph{any} smooth irreducible projective $Q\subseteq\mathbb P^{h-1}$ of arbitrary degree $\deg(Q)\ge 1$ with $H_{\text{\'et}}^{2j}(Q,\mathbb Q_\ell(j))=\mathbb Q_\ell H_1^j$ and $H_{\text{\'et}}^{2j-1}(Q,\mathbb Q_\ell)=0$ ($0\le j\le k_0$, automatic for smooth complete intersections of dimension $d_Q\ge 2k_0+1$ by Deligne's SGA~7~II) and any smooth irreducible $Y\subseteq L\subseteq\mathbb P(U_i)$ of codimension $c$ in $L$, all $T_u Q$-derivatives of $P_z(u)=F_z^{\mathrm{red}}(u)^p$ vanish identically in characteristic $p$, giving $\operatorname{codim}_{Q\times Y}(\operatorname{Sing}(\mathcal H_{Q,Y}))\ge\Delta_{Y,Q}=r_{L,Q}-c$ for all $p\mid d_0$ and exact $\ell$-adic Weak Lefschetz/K\"unneth injections $\iota_q:H_{\text{\'et}}^{2q}(Y,\mathbb Q_\ell(q))\hookrightarrow H_{\text{\'et}}^{2q}(\Omega',\mathbb Q_\ell(q))$ ($H_1=-H_2/D_n$) for $0\le q\le k_0$ whenever $\Delta_{Y,Q}\ge 2k_0+2$. Theorem~\ref{flat:curved} cuts $Q$ by $d_Q-j$ general hyperplanes to a smooth $j$-fold $C$ of degree $\deg(Q)$ and runs an Eagon--Northcott flat determinantal perturbation on $C\times\mathbb A^1_\tau$ to prove $\mathrm{cl}_Q(f_*(c_j(\widetilde E_1^\vee)\cap[\widetilde Q]))=N_j H_1^j$ with $N_0=1$ and $0\le N_j\le\binom{t_1}{j}(p-1)^j$ \emph{completely independent of $\deg(Q)$}; Lemma~\ref{dbl:push} transports this to $\Omega'$ via smooth $\ell$-adic cycle-class pullbacks without assuming $\mathrm{CH}^j(Q)=\mathbb Z H_1^j$.
+\item \textbf{Section~\ref{sec:elim} (Multi-stage double-nonlinear sign-reinforcement and $p$-independent linear polynomial-root obstructions):} Theorem~\ref{dbl:sign} eliminates arbitrary-degree smooth-in-codimension nonlinear components $Z\subseteq\mathcal Z_i$ directly over arbitrary-degree nonlinear $W_{\mathrm{CI}}=V(F_1^{\mathrm{red}},\ldots,F_s^{\mathrm{red}})$ whenever $D'^{d-n}\in\{0,k\}$ ($d<n$, $d=n$ on connected $X$, dually $d_{\max}$) for every odd $n\ge 1$ and all $p\mid d_0$. Lemma~\ref{cauchy:rat} extends the reciprocal Cauchy root bound ($n^*(t_1)<2.89\,t_1$) to arbitrary rational coefficients $N_j\in\mathbb Q\cap[0,\binom{t_1}{j}(p-1)^j]$, and Theorem~\ref{dbl:root} shatters $2p^{B-1}$ to the completely $p$-independent linear threshold $n\le n^*(t_1)<2.89\,t_1\le 2.89\,B$ for arbitrary-degree nonlinear complete intersections $Z=V(G_1,\ldots,G_c)$ over arbitrary-degree nonlinear lower transgressions $P_1,\ldots,P_s$ across all $p\mid d_0$ (with exact $\delta_p^{1/a}$ and $\delta^{1/a}$ bounds for $a\ge 2,p\mid\delta$ and smooth $b_{2r}=1$ varieties).
+\item \textbf{Section~\ref{sec:towers} (Nonlinear transgression-tower Carlsson rank theorems):} Theorems~\ref{tower:single} and~\ref{tower:full} assemble Sections~\ref{sec:nonsplit}--\ref{sec:elim} into global multi-stage nonlinear Carlsson rank theorems $\dim_k M\ge 2^h$ across arbitrary-degree nonlinear transgression towers $n_1<\cdots<n_m$ with $r_{i_m}\ge h-3$.
+\end{itemize}
+
+\paragraph{Standing notation.}
+Throughout, $p\ge 3$ is an odd prime, $k=\overline{\mathbb F}_p$, $h\ge 4$ (Section~\ref{sec:nonsplit} allows $h\ge 1$), $E=(\mathbb Z/p)^h=\langle g_1,\ldots,g_h\rangle$, $I=\operatorname{rad}(kE)\subset kE$, and $X(u)=\sum_{j=1}^h u_j(g_j-1)\in I$ for $u=(u_1,\ldots,u_h)\in k^h$. Let $X$ be a connected nonempty finite free $E$-CW complex with ordinary cohomology $M=H^*(X;k)$ ($M^0=k$) and Borel spectral sequence $E_r^{s,t}(X)\Rightarrow H^{s+t}(X/E;k)$ with $H^*(BE;k)\cong\Lambda_k(e_1,\ldots,e_h)\otimes_k P_{\mathrm{poly}}$, $P_{\mathrm{poly}}=k[t_1,\ldots,t_h]$, and projection $\pi:H^*(BE;k)\to P_{\mathrm{poly}}$ killing the exterior generators $e_1,\ldots,e_h$. For each $i\ge 1$, $U_i\subseteq(M^{2i-1})^E$ denotes the space of transgressive classes in degree $2i-1$, $J^{2i}$ is the ideal generated by all images of transgressions in $H^{\le 2i}(BE;k)$, $r_i=\operatorname{ht}(\pi(J^{2i}))$ ($r_0=0$), $m_y$ is cup-product multiplication by $y$, $c_i=\operatorname{codim}_{U_i}\mathcal Z_i$ where $\mathcal Z_i=\{y\in U_i:H^*(M,m_y)\ne 0\}$, and $\sigma=\min_{i\ge 0}(r_i+\sum_{j>i}c_j)$ as in \cite[Section~3]{Goel26BoundedNorms}. For any odd $n\ge 1$, $w_0(n):=\operatorname{codim}_{\mathbb A^h_k}(W_{<n+1}(X))$ is the lower-differential support codimension of \cite[Section~2]{Goel26SuppCodim}. Put $b_j:=\max_{u\in k^h}\operatorname{rank}_k(X(u)^{p-1}|_{M^j})$ and $b_{\max}:=\max_{j\ge 0}b_j$; for a $kE$-module $N$, write $\ker_E(N):=\{u\in k^h:X(u)\cdot N=0\}$, and for a cyclic-perfect complex $(M_K,m_y)|_{A_u}$, $\beta_d(u):=\dim_K H^d(M_K,m_y)$ denotes the $d$-th Betti number as in \cite[Section~4]{Goel26BoundedNorms}. For any conical closed subscheme $W\subseteq\mathbb A^N_k$, $A(W)$ denotes its homogeneous coordinate ring, and for a commutative $k$-algebra $S$, $SE:=S\otimes_k kE$. Throughout, $\ell$ denotes a fixed prime distinct from $p$.
+
+For an odd integer $n=2d_0-1\ge 1$ ($i=d_0$, $D_n=pd_0$), write $U=U_{d_0}$ with $k$-basis $v_1,\ldots,v_N$, $S=k[w_1,\ldots,w_N]$, $z=\sum_{b=1}^N w_b v_b$, $D_S=(M\otimes_k S,m_z)$, and $P_v(u)=\pi(F_v)(u_1^p,\ldots,u_h^p)=F_v^{\mathrm{red}}(u)^p$ ($\deg F_v^{\mathrm{red}}=d_0$, $\deg P_v=D_n$, where $F_v\in H^{n+1}(BE;k)$ represents the transgression $d_{n+1}(v)$). For any $kE$-equivariant direct summand $D'\subseteq(M,m_z)$ in a residue class modulo $n$ and any irreducible closed conical subvariety $Z\subseteq\mathcal Z_{d_0}$ of codimension $c$ in $U$ with generic point $y\in Z(K)$ ($K=k(Z)$) and lowest nonzero homology degree $d$ of $(D'_K,m_y)$, define the homology jump locus
+\begin{multline*}
+B_{\le d}(Z,D') \;:=\; \bigl\{[z]\in\mathbb P(Z) : \exists\,j\le d\text{ with }\operatorname{rank}_k(m_z|_{D'^{j-n}})<\operatorname{rank}_K(m_y|_{D'^{j-n}_K})\\
+\text{or }\operatorname{rank}_k(m_z|_{D'^d})<\operatorname{rank}_K(m_y|_{D'^d_K})\bigr\},
+\end{multline*}
+a proper Zariski-closed subset of $\mathbb P(Z)$ outside which $H^{<d}(D',m_z)=0$ and $H^d(D',m_z)$ forms a vector bundle $\mathcal H^d$ of constant rank $a=\dim_K H^d(D'_K,m_y)\ge 1$.
+
+\section*{Idea of the proof}
+
+To prove $\dim_k M\ge 2^h$ across a multi-stage tower of odd transgressions $n_1<\cdots<n_m$, it suffices by \cite[Theorem~3.1]{Goel26BoundedNorms} to bound $\operatorname{codim}_{U_{i_q}}\mathcal Z_{i_q}$ inductively from below by $r_{i_q}-r_{i_{q-1}}$ at each stage $q$, telescoping to $\sigma\ge r_{i_m}\ge h-3$. Ruling out an irreducible component $Z\subseteq\mathcal Z_{i_q}$ of small codimension $c$ requires passing a cyclic-perfection vector-bundle obstruction onto a smooth product $Q\times Y$, where $Q$ is a curved complete-intersection slice of the lower-stage zero locus $V(F_1^{\mathrm{red}},\ldots,F_s^{\mathrm{red}})$ and $Y$ is a smooth linear section of $\mathbb P(Z)$. Four mechanisms make this work with no $kE$-splitting of $M$, no linear subspaces in either factor, and no $p\nmid d_0$ restriction:
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{Exterior-filtration Koszul descent (Section~\ref{sec:nonsplit}, Theorem~\ref{ci:nonsplit}).} Instead of quotienting $M$ by a global $kE$-equivariant splitting $M=\Lambda_1\otimes_k\overline M$, we work directly on the unquotiented complex $D_S=(M\otimes_k S,m_z)$ by filtering $H^*(E;M)[\eta^{-1}]$ by powers of $\mathfrak m_{\Lambda_1}=(y_1,\ldots,y_s)$. We call this \emph{exterior-filtration Koszul descent}. Snake-lemma induction along the finite filtration transfers regularity of $(F_1,\ldots,F_s)$ from $\overline H_\eta$ to $H^*(E;M)[\eta^{-1}]$, making $\operatorname{Ext}_{kE}^*(K(F_1,\ldots,F_s),M)\otimes_k S[(\eta F_z)^{-1}]$ exact under $m_z$. Evens--Venkov finite generation then forces $(\eta F_z)^a=0$ on $K(F_1,\ldots,F_s)\otimes_k D_S$ in $D^b(SE)$. Rickard's singularity-category equivalence and Carlson's rank-variety tensor-product theorem peel off the Koszul factors $L_{F_a}$ on $V(P_1,\ldots,P_s)$, yielding pointwise and global cyclic perfection of $D_R|_\Lambda$ everywhere outside the multi-stage bad locus $W_{\mathrm{bad}}^{(s)}$ and the incidence hypersurface $\mathcal H_{Q,Y}=\{P_z(u)=0\}$.
+
+\item \emph{Double-nonlinear tangent smoothing (Section~\ref{sec:double-nl}, Lemma~\ref{dbl:jac} and Theorem~\ref{dbl:wl}).} On a single-factor hypersurface $\{Q_y(u)=0\}\subset\mathbb P(V)_K$, Euler's identity degenerates when $p\mid d_0$ and creates high-dimensional singular loci. Passing to the two-factor hypersurface $\mathcal H_{Q,Y}\subset Q\times Y$ turns the characteristic-$p$ vanishing of $u$-derivatives into a weapon: because every $P_{y'_a}(u)=F_{y'_a}^{\mathrm{red}}(u)^p$ is a $p$-th power on $Q$, its K\"ahler differential along $T_u Q$ vanishes identically regardless of $\deg(Q)$ or $p\mid d_0$, while $P_z(u)$ is linear in $z\in Y$. We call this \emph{double-nonlinear tangent smoothing}. Consequently $(u,z)\in\operatorname{Sing}(\mathcal H_{Q,Y})$ if and only if $P_w(u)=0$ for all $w\in\widehat T_z Y$, so Krull's height theorem gives $\operatorname{codim}_{Q\times Y}(\operatorname{Sing}(\mathcal H_{Q,Y}))\ge r_{L,Q}-c=\Delta_{Y,Q}$ uniformly for all $p\mid d_0$. Bertini slicing avoids $\operatorname{Sing}(\mathcal H_{Q,Y})$, and $\ell$-adic Weak Lefschetz plus K\"unneth on $Q\times Y$ inject $H_{\text{\'et}}^{2q}(Y,\mathbb Q_\ell(q))$ into $H_{\text{\'et}}^{2q}(\Omega',\mathbb Q_\ell(q))$ with $H_1=-H_2/D_n$.
+
+\item \emph{Curved flat-perturbation bound (Section~\ref{sec:double-nl}, Theorem~\ref{flat:curved} and Lemma~\ref{dbl:push}).} On a curved variety $Q$ of arbitrary degree $\deg(Q)$, $\mathrm{CH}^j(Q)$ need not be cyclic and $Q$ contains no $j$-planes. By cutting $Q$ with $d_Q-j$ general hyperplanes to a smooth $j$-fold $C$ of degree $\deg(Q)$ and deforming the localized Porteous degeneracy locus inside a pencil on $C\times\mathbb A^1_\tau$ whose horizontal closure is flat via Eagon--Northcott Cohen--Macaulayness, we show that $\mathrm{cl}_Q(f_*(c_j(\widetilde E_1^\vee)\cap[\widetilde Q]))=N_j H_1^j$ satisfies $0\le N_j\le\binom{t}{j}(p-1)^j$ with the factor $\deg(Q)$ canceling identically on both sides. We call this the \emph{curved flat-perturbation bound}. Smooth $\ell$-adic cycle-class pullbacks carry these rational coefficients $N_j\in\mathbb Q$ directly onto $\Omega'$.
+
+\item \emph{Sign-reinforcement pairing and rational reciprocal root sieve (Section~\ref{sec:elim}, Theorems~\ref{dbl:sign} and~\ref{dbl:root}).} On $\widetilde\Omega'$, cyclic perfection embeds $\pi^*\operatorname{pr}_2^*\mathcal H^d(1,-1)$ into $\widetilde E_1$, producing a Whitney sum vanishing identity in $H_{\text{\'et}}^{2q}(Y,\mathbb Q_\ell(q))$ relating $m_j$ (built from $N_r$) and $s_r(\mathcal E)$. When $D'^{d-n}\in\{0,k\}$, Cramer's rule makes $\mathcal E$ globally generated so Fulton's dual-Segre signs $(-1)^r$ reinforce the alternating signs from $H_1=-H_2/D_n$, forcing a strictly positive sum equal to zero at every odd $n\ge 1$. For arbitrary $D'^{<d}$ on a smooth complete intersection $Y$, rewriting the vanishing identity in the reciprocal variable $u=-D_n/H_2$ yields $D_n^a\widetilde R(u/D_n)\mid P_{\mathrm{rec}}(u)$ in $\mathbb Q[u]$ with $P_{\mathrm{rec}}(0)\ge 1>0$, forcing $r_a\ne 0$. We call this the \emph{rational reciprocal root sieve}. Combining integrality of $r_a$ (via Grothendieck's SGA~2 for $a=1$ and Deligne's SGA~7~II for $p\nmid\delta$) with Cauchy's root bound on $P_{\mathrm{rec}}$ collapses the exponential threshold $2p^{B-1}$ to the prime-independent linear bound $n\le n^*(t_1)<2.89\,B$. Inducting stage by stage across $n_1<\cdots<n_m$ (Section~\ref{sec:towers}) proves $\sigma\ge h-3$ and $\dim_k M\ge 2^h$.
+\end{enumerate}
+
+\section{Non-split multi-stage Koszul perfection and support-codimension localization}\label{sec:nonsplit}
+
+In this section, $h\ge 1$ is arbitrary. Fix an odd integer $n=2i-1\ge 1$ ($i=d_0\ge 1$). Let $s\ge 0$, and if $s\ge 1$ let $y_1,\ldots,y_s\in\bigcup_{j<i}(M^{2j-1})^E$ be odd transgressive classes of degrees $n_1\le\cdots\le n_s<n$ ($n_a=2i_a-1$, so $s=0$ automatically when $n=1$) with transgressions represented by $F_a\in H^{n_a+1}(BE;k)$ and projected polynomials $P_a(u)=\pi(F_a)(u_1^p,\ldots,u_h^p)=F_a^{\mathrm{red}}(u)^p$ ($\deg F_a^{\mathrm{red}}=i_a$). Put $\Lambda_1:=\Lambda_k(y_1,\ldots,y_s)$ and $\mathfrak m_{\Lambda_1}:=(y_1,\ldots,y_s)\subset\Lambda_1$ (with $\Lambda_1=k$, $\mathfrak m_{\Lambda_1}=0$ when $s=0$). We make \emph{no} $kE$-equivariant splitting assumption on $M$ over $\Lambda_1$. Define Carlson's Koszul object in $D^b(kE)$ inductively by $K_0:=k$ and
+\[
+K_a \;:=\; K_{a-1}\otimes_k\operatorname{Cone}\bigl(F_a:k\to k[n_a+1]\bigr) \qquad (1\le a\le s),
+\qquad K(F_1,\ldots,F_s) \;:=\; K_s.
+\]
+For a nonzero homogeneous polynomial $\eta\in P_{\mathrm{poly}}$ (with $\widetilde\eta(u):=\eta(u_1^p,\ldots,u_h^p)$), we call $\eta$ \emph{admissible} for $(y_1,\ldots,y_s)$ at degree $n=2i-1$ if:
+\begin{enumerate}[leftmargin=1.8em]
+\item[\textup{(A1)}] $H^*(E;M)[\eta^{-1}]$ is a free $\Lambda_1$-module under the cup-product action of $\Lambda_1\subseteq H^0(E;M)$, i.e.\ writing $\overline H_\eta:=H^*(E;M)[\eta^{-1}]/\mathfrak m_{\Lambda_1}H^*(E;M)[\eta^{-1}]$, cup product induces isomorphisms $\Lambda_1^q\otimes_k\overline H_\eta\xrightarrow{\sim}\mathfrak m_{\Lambda_1}^q H^*(E;M)[\eta^{-1}]/\mathfrak m_{\Lambda_1}^{q+1}H^*(E;M)[\eta^{-1}]$ for all $0\le q\le s$;
+\item[\textup{(A2)}] $(F_1,\ldots,F_s)$ is a regular sequence on $\overline H_\eta$ (vacuous when $s=0$); and
+\item[\textup{(A3)}] on the localized Borel spectral sequence $E_r(X)[\eta^{-1}]$, the lower differentials $d_2,\ldots,d_n$ collapse $E_2(X)[\eta^{-1}]$ to $E_{n+1}(X)[\eta^{-1}]\cong\overline H_\eta/(F_1,\ldots,F_s)\overline H_\eta$ compatibly with the quotient map $H^*(E;M)[\eta^{-1}]\twoheadrightarrow\overline H_\eta/(F_1,\ldots,F_s)\overline H_\eta$ and the action of $m_z$ (and no lower differential hits row $0$ outside the ideal $(F_1,\ldots,F_s)$).
+\end{enumerate}
+(Note that when $s=0$, (A1)--(A3) reduce precisely to $d_2=\cdots=d_n=0$ on $E_r(X)[\eta^{-1}]$, recovering \cite[Section~2]{Goel26SuppCodim}. When $s\ge 1$ and $M$ happens to admit a $kE$-equivariant splitting $M=\Lambda_1\otimes_k\overline M$ with $d_2,\ldots,d_n$ generated by $d_{n_a+1}(y_a)=F_a$ and $d_r(H^*(E;\overline M)[\eta^{-1}])=0$, (A1)--(A3) hold automatically whenever $(F_1,\ldots,F_s)$ is regular on $H^*(E;\overline M)[\eta^{-1}]$; however, (A1)--(A3) require only $\Lambda_1$-freeness of the localized group cohomology $H^*(E;M)[\eta^{-1}]$, with no $kE$-splitting of $M$.)
+
+Define the \emph{multi-stage bad locus}
+\[
+W_{\mathrm{bad}}^{(s)} \;:=\; \bigcap_{\eta\text{ admissible}}\bigl\{u\in V(P_1,\ldots,P_s) : \widetilde\eta(u)=0\bigr\} \;\subseteq\; V(P_1,\ldots,P_s)
+\]
+(where $V(P_1,\ldots,P_s)=\mathbb A^h_k$ when $s=0$, in which case $W_{\mathrm{bad}}^{(0)}=W_{<n+1}(X)$ of \cite[Section~2]{Goel26SuppCodim}; whenever $\eta=1$ is admissible, $W_{\mathrm{bad}}^{(s)}=\emptyset$).
+
+\begin{theorem}[Non-split multi-stage Koszul perfection and support-codimension localization]\label{ci:nonsplit}
+Keep the notation above ($s\ge 0$, $n=2i-1\ge 1$).
+\begin{enumerate}[leftmargin=1.8em]
+\item[\textup{(a)}] \emph{Derived nilpotence directly on $K(F_1,\ldots,F_s)\otimes_k D_S$:} For every admissible homogeneous $\eta\in P_{\mathrm{poly}}$ (of degree $d_\eta$ in $P_{\mathrm{poly}}$), there exists an integer $a\ge 1$ such that the diagonal tensor morphism
+\[
+(\eta F_z)^a_{K(F_1,\ldots,F_s)\otimes_k D_S} \;:\; K(F_1,\ldots,F_s)\otimes_k D_S \;\longrightarrow\; \bigl(K(F_1,\ldots,F_s)\otimes_k D_S\bigr)[a(2d_\eta+n+1)]
+\]
+vanishes in $D^b(SE)$ (where $D_S=(M\otimes_k S,m_z)$ is the unquotiented complex on $M$ itself).
+\item[\textup{(b)}] \emph{Pointwise and global cyclic perfection outside $W_{\mathrm{bad}}^{(s)}$:}
+\begin{itemize}[leftmargin=1.5em]
+\item For any field extension $K/k$, any $y\in U_{i,K}$, and any $u\in(V(P_1,\ldots,P_s)\setminus W_{\mathrm{bad}}^{(s)})(K)$ with $P_y(u)\ne 0$, the specialized complex $D_K|_{A_u}=(M_K,m_y)|_{A_u}$ (and every $kE$-equivariant direct summand $D'_K|_{A_u}$) is perfect in $D^b(A_u)$ ($A_u=K[X(u)]/(X(u)^p)$).
+\item More generally, for any Noetherian commutative $S$-algebra $R$ and any $u=(u_1,\ldots,u_h)\in R^h$ satisfying $P_1(u)=\cdots=P_s(u)=0$ in $R$, $P_z(u)\in R^\times$, and the unit-ideal condition $(\widetilde\eta(u):\eta\text{ admissible})\cdot R=R$ (equivalently, the morphism $\operatorname{Spec}(R)\to V(P_1,\ldots,P_s)$ is disjoint from $W_{\mathrm{bad}}^{(s)}$), the restriction $D_R|_\Lambda$ (and every $kE$-equivariant direct summand $D'_R|_\Lambda$) is perfect in $D^b(\Lambda)$ ($\Lambda=R[t]/(t^p)$, $t\mapsto X(u)$).
+\item Consequently, for any projective subvariety $Q\subseteq\mathbb P(V(P_1,\ldots,P_s))\setminus\mathbb P(W_{\mathrm{bad}}^{(s)})$, any projective subvariety $Y\subseteq\mathbb P(U_i)$, and any locally closed affine subscheme $\Omega'\subseteq(Q\times Y)\setminus\mathcal H_{Q,Y}$ ($\mathcal H_{Q,Y}=\{(u,z)\in Q\times Y:P_z(u)=0\}$), the twisted sheaf complex $D|_{\Omega'}$ (and every $kE$-equivariant direct summand $D'|_{\Omega'}$, with $m_z$ of bidegree $(0,0)$ and $t=X(u)$ of bidegree $(1,0)$) is perfect over the graded sheaf of algebras $\mathcal A=\bigoplus_{r=0}^{p-1}\mathcal O_{\Omega'}(-r,0)t^r$ (locally isomorphic to $\mathcal O_{\Omega'}[t]/(t^p)$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Put $K_s:=K(F_1,\ldots,F_s)$, $H:=H^*(E;M)[\eta^{-1}]$, and $R_S:=H^*(BE;k)\otimes_k S$. When $s=0$, $K_0=k$ and Part~(a) is \cite[Theorem~2.2(a)]{Goel26SuppCodim}; assume $s\ge 1$. Because $y_1,\ldots,y_s\in M^E$ are $E$-invariant, cup product with each $y_a$ is $kE$-linear on $M$, hence $H^*(BE;k)[\eta^{-1}]$-linear on $H$, and graded-commutes with $m_z$ via $m_z(y_a\cdot x)=-y_a\cdot m_z(x)$. Hence the finite $\mathfrak m_{\Lambda_1}$-adic filtration $0=F^{s+1}H\subset F^s H\subset\cdots\subset F^0 H=H$ ($F^q H:=\mathfrak m_{\Lambda_1}^q H$) is a filtration of $(H^*(BE;k)[\eta^{-1}],m_z)$-modules whose $q$-th subquotient is isomorphic by~(A1) to $\Lambda_1^q\otimes_k\overline H_\eta$, on which $m_z$ acts as $(-1)^q\operatorname{id}_{\Lambda_1^q}\otimes\overline m_z$.
+
+We prove by induction on $a=1,\ldots,s$ that $F_a$ is a nonzerodivisor on $H/(F_1,\ldots,F_{a-1})H$ and that $H/(F_1,\ldots,F_a)H$ inherits a finite filtration with subquotients $\Lambda_1^q\otimes_k(\overline H_\eta/(F_1,\ldots,F_a)\overline H_\eta)$ ($0\le q\le s$). At step $a$, write $N:=H/(F_1,\ldots,F_{a-1})H$; by induction $N$ has a finite filtration $0=F^{s+1}N\subset\cdots\subset F^0 N=N$ with subquotients $G_q\cong\Lambda_1^q\otimes_k(\overline H_\eta/(F_1,\ldots,F_{a-1})\overline H_\eta)$, and by~(A2) multiplication by $F_a$ is injective on every $G_q$. In any short exact sequence $0\to A\to B\to C\to 0$ on which $F_a$ is injective on both $A$ and $C$, the snake lemma applied to multiplication by $F_a$ gives both $\ker(F_a|_B)=0$ and exactness of $0\to A/F_a A\to B/F_a B\to C/F_a C\to 0$. Inducting along the finite filtration of $N$ establishes both claims for step $a$.
+
+In particular, $(F_1,\ldots,F_s)$ is a regular sequence on $H=H^*(E;M)[\eta^{-1}]=\bigoplus_q H^*(E;M^q)[\eta^{-1}]$, hence on each vertical summand $H^*(E;M^q)[\eta^{-1}]$. Inducting on $a=1,\ldots,s$ along the distinguished triangles $K_{a-1}\xrightarrow{F_a}K_{a-1}[n_a+1]\to K_a\to K_{a-1}[1]$ gives a natural degree-shifted isomorphism
+\[
+\operatorname{Ext}_{kE}^{*+s}(K_s,M)[\eta^{-1}] \;\cong\; H^*(E;M)[\eta^{-1}]/(F_1,\ldots,F_s)H^*(E;M)[\eta^{-1}]
+\]
+intertwining $m_z$. By the inductive filtration above and~(A3), this module admits a finite $(R_S,m_z)$-module filtration whose $q$-th subquotient ($0\le q\le s$) is isomorphic to $\Lambda_1^q\otimes_k(\overline H_\eta/(F_1,\ldots,F_s)\overline H_\eta)\cong\Lambda_1^q\otimes_k E_{n+1}(X)[\eta^{-1}]$ with differential $(-1)^q\operatorname{id}_{\Lambda_1^q}\otimes\overline m_z$. On $E_{n+1}(X)\otimes_k S[(\eta F_z)^{-1}]$, since $z\in E_{n+1}^{0,n}$ has total degree $n$ odd, the Leibniz rule $d_{n+1}(z\cdot v)+z\cdot d_{n+1}(v)=F_z\cdot v$ (with $F_z$ central and invertible of even degree $n+1$) shows $\overline m_z$ is exact with contracting homotopy $v\mapsto F_z^{-1}d_{n+1}(v)$. Because localization at $(\eta F_z)$ is exact and a finite filtration of exact complexes is exact, $m_z$ is exact on $\operatorname{Ext}_{kE}^*(K_s,M)\otimes_k S[(\eta F_z)^{-1}]$.
+
+By Evens--Venkov finite generation \cite[Section~2]{Goel26SuppCodim}, $\operatorname{Ext}_{kE}^*(K_s,M)$ is finitely generated over the Noetherian ring $H^*(BE;k)$, so $H^*(\operatorname{Ext}_{kE}^*(K_s,D_S),m_z)$ is finitely generated over $R_S$ and annihilated by $(\eta F_z)^b$ for some $b\ge 1$. In the hypercohomology spectral sequence for the stupid filtration of $D_S$ computing $\operatorname{Hom}_{D(SE)}^*(K_s\otimes_k S,D_S)$, whose $E_1$-page is $\operatorname{Ext}_{kE}^*(K_s,M^q)\otimes_k S(q)$ with $d_1=m_z$, $(\eta F_z)^b$ kills $E_2$; since $D_S$ has finite length $L$, $(\eta F_z)^{bL}$ kills $\operatorname{Hom}_{D(SE)}^*(K_s\otimes_k S,D_S)$. Because $M$ has a finite composition series with simple factors $k$, $K_s\otimes_k D_S$ is built in finitely many distinguished triangles from shifts of $K_s\otimes_k S$, so some power $(\eta F_z)^{a_1}$ kills $\operatorname{Hom}_{D(SE)}^*(K_s\otimes_k D_S,D_S)$; since $K_s$ is built in finitely many distinguished triangles from shifts of $k$, some power $(\eta F_z)^a$ kills $\operatorname{Hom}_{D(SE)}^*(K_s\otimes_k D_S,K_s\otimes_k D_S)$. Applying $(\eta F_z)^a$ to $\operatorname{id}_{K_s\otimes_k D_S}$ proves $(\eta F_z)^a_{K_s\otimes_k D_S}=0$ in $D^b(SE)$.
+
+\emph{Part (b).} First let $K/k$ be a field extension, $y\in U_{i,K}$, and $u\in(V(P_1,\ldots,P_s)\setminus W_{\mathrm{bad}}^{(s)})(K)$ with $P_y(u)\ne 0$. By definition of $W_{\mathrm{bad}}^{(s)}$, there exists an admissible homogeneous $\eta\in P_{\mathrm{poly}}$ with $\widetilde\eta(u)\ne 0$. Passing to an algebraic closure $\overline K$ (faithfully flat over $K$), assume $K=\overline K$. Base-changing Part~(a) along $S\to K$ (at $y$) gives $(\eta F_y)^a=0$ on $K_s\otimes_k D_K$ in $D^b(KE)$, so by \cite[Theorem~4.1(b)]{Goel26BoundedNorms} and \cite[Theorem~2.2(a)]{Goel26SuppCodim}, $(K_s\otimes_k D_K)|_{A_u}$ is perfect in $D^b(A_u)$. If $s=0$, $K_0=k$ and we are done. For $s\ge 1$, because $KE$ is a finite-dimensional self-injective Hopf algebra over $K=\overline K$, Rickard's theorem \cite[Theorem~2.1]{Rickard} yields a symmetric monoidal triangulated equivalence $\Phi:\underline{\mathrm{mod}}\text{-}KE\xrightarrow{\sim} D^b(\mathrm{mod}\text{-}KE)/\operatorname{Perf}(KE)$ compatible with restriction to $A_u\hookrightarrow KE$. Let $M_D\in\underline{\mathrm{mod}}\text{-}KE$ correspond to $D_K$. Representing $F_a\in\operatorname{Ext}_{KE}^{n_a+1}(K,K)\cong\underline{\operatorname{Hom}}_{KE}(\Omega^{n_a+1}K,K)$ by a surjection $\widehat F_a:\Omega^{n_a+1}K\twoheadrightarrow K$ with Carlson module $L_{F_a}:=\ker(\widehat F_a)$, the distinguished triangle $L_{F_a}\to\Omega^{n_a+1}K\to K\to L_{F_a}[1]$ identifies $\operatorname{Cone}(F_a)$ with a shift of $L_{F_a}$ in $D^b(KE)/\operatorname{Perf}(KE)$, so $K_s\otimes_k D_K$ corresponds to a shift of $L_{F_1}\otimes_K\cdots\otimes_K L_{F_s}\otimes_K M_D$. By Carlson's rank-variety tensor-product theorem \cite[Sections~5.8--5.9, Theorem~5.8.2 and Proposition~5.9.5]{Benson} (since $\operatorname{res}_{A_u}(F_a)$ is a nonzero multiple of $P_a(u)\gamma^{i_a}$ in $H^{2i_a}(A_u;K)$, $L_{F_a}|_{A_u}$ is projective iff $P_a(u)\ne 0$, giving $V_E^r(L_{F_a})=V(P_a)$),
+\[
+V_E^r\bigl(L_{F_1}\otimes_K\cdots\otimes_K L_{F_s}\otimes_K M_D\bigr)
+\;=\; V(P_1,\ldots,P_s)\cap V_E^r(M_D).
+\]
+Since $(K_s\otimes_k D_K)|_{A_u}$ is perfect, $u\notin V(P_1,\ldots,P_s)\cap V_E^r(M_D)$; as $u\in V(P_1,\ldots,P_s)(K)$, this forces $u\notin V_E^r(M_D)$, so $M_D|_{A_u}$ is projective, i.e.\ $D_K|_{A_u}$ is perfect in $D^b(A_u)$. Any $kE$-equivariant direct summand $D'_K|_{A_u}$ is a direct summand of a perfect complex, hence also perfect in $D^b(A_u)$.
+
+Now let $R$ be a Noetherian commutative $S$-algebra and $u\in R^h$ satisfy $P_1(u)=\cdots=P_s(u)=0$, $P_z(u)\in R^\times$, and $(\widetilde\eta(u):\eta\text{ admissible})\cdot R=R$. For every prime $\mathfrak q\in\operatorname{Spec}(R)$, there exists an admissible $\eta$ with $\widetilde\eta(u)\notin\mathfrak q$, so $u(\mathfrak q)\in(V(P_1,\ldots,P_s)\setminus W_{\mathrm{bad}}^{(s)})(\kappa(\mathfrak q))$ and $P_z(u)(\mathfrak q)\ne 0$. By the field case above, $(D_R\otimes_R\kappa(\mathfrak q))|_{A_{\kappa(\mathfrak q)}}$ is perfect. By \cite[Lemma~5.1]{Goel26BoundedNorms}, $(D_R)_{\mathfrak q}$ splits off a minimal bounded free $\Lambda_{\mathfrak q}$-model as a direct summand with acyclic complement. Taking a bounded-above resolution $F^\bullet\to D_R$ by finitely generated free $\Lambda$-modules and truncating below a degree $m$ strictly less than the lowest occupied degree of $D_R$ replaces $F^{<m}$ by $Z^m:=\ker(d_F^m)$ placed in degree $m-1$ (as in \cite[Proposition~6.1]{Goel26BoundedNorms}). Since every prime of $\Lambda=R[t]/(t^p)$ has the form $\mathfrak Q=\mathfrak q\Lambda+(t)$ with $\Lambda_{\mathfrak Q}=\Lambda_{\mathfrak q}$ and $Z^m_{\mathfrak q}$ is projective over the local ring $\Lambda_{\mathfrak q}$ for every $\mathfrak q\in\operatorname{Spec}(R)$, $Z^m$ is finitely generated projective over $\Lambda$, proving $D_R|_\Lambda$ (and every $kE$-equivariant direct summand $D'_R|_\Lambda$) is perfect in $D^b(\Lambda)$.
+
+Finally, for any locally closed affine subscheme $\Omega'\subseteq(Q\times Y)\setminus\mathcal H_{Q,Y}$ with $Q\subseteq\mathbb P(V(P_1,\ldots,P_s))\setminus\mathbb P(W_{\mathrm{bad}}^{(s)})$, on each open affine of a finite trivializing cover of $\mathcal O_{\Omega'}(1,0)$ and $\mathcal O_{\Omega'}(0,1)$, the stalk $\mathcal A_x=\mathcal O_{\Omega',x}[t]/(t^p)$ is local and $\mathcal O_{\Omega'}(1,0), \mathcal O_{\Omega'}(0,1)$ are trivial, so the exact same truncation of a bounded-above locally free $\mathcal A$-resolution yields a bounded locally free $\mathcal A$-resolution of $D|_{\Omega'}$ (and $D'|_{\Omega'}$) on $\Omega'$.
+\end{proof}
+
+\begin{remark}[Quotient variant under $kE$-splitting]\label{rem:split}
+If in addition $M=\Lambda_1\otimes_k\overline M$ splits $kE$-equivariantly, the exact same proof applies to the quotient complex $\overline D_S=(\overline M\otimes_k S,\overline m_z)$ on $V(P_1,\ldots,P_s)\setminus(W_{\mathrm{bad}}^{(s)}\cup\{P_z=0\})$. Working directly on $D_S=(M\otimes_k S,m_z)$ removes the $kE$-splitting hypothesis altogether.
+\end{remark}
+
+\begin{corollary}[Non-split multi-stage trivial-norm Carlsson theorem and cyclic-model transfer]\label{nonsplit:apps}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em]
+\item[\textup{(a)}] \emph{Non-split multi-stage trivial-norm Carlsson theorem ($b_{\max}=0$, all $h\ge 1$):} Let $X$ be a connected nonempty finite free $E$-CW complex ($h\ge 1$) with $I^{p-1}M=0$ (i.e.\ $b_{\max}=0$). Suppose there exist odd degrees $n_1<n_2<\cdots<n_m$ ($n_q=2i_q-1$) with $0=r_{i_0}<r_{i_1}<\cdots<r_{i_m}=h$ such that:
+\begin{itemize}[leftmargin=1.5em]
+\item at stage $q=1$, $w_0(n_1)\ge r_{i_1}$ (automatic when $d_2=\cdots=d_{n_1}=0$); and
+\item for each stage $q=2,\ldots,m$, putting $s_{q-1}:=r_{i_{q-1}}\ge 1$, every regular transgressive exterior list $y_1,\ldots,y_{s_{q-1}}$ from stages $<q$ has its multi-stage bad locus $W_{\mathrm{bad}}^{(s_{q-1})}$ containing no irreducible component of $V(P_1,\ldots,P_{s_{q-1}})$ (with no $kE$-splitting assumption on $M$).
+\end{itemize}
+Then $c_{i_q}\ge r_{i_q}-r_{i_{q-1}}$ for every $q=1,\ldots,m$, whence $\sigma=h$ and $\dim_k M\ge 2^h$.
+\item[\textup{(b)}] \emph{Non-split multi-stage cyclic-model transfer ($b_{\max}\ge 1$):} For any $s\ge 1$ with $\operatorname{ht}(P_1,\ldots,P_s)=s$ and $W_{\mathrm{bad}}^{(s)}$ containing no irreducible component of $V(P_1,\ldots,P_s)$, let $Z\subseteq\mathcal Z_i$ be any irreducible component of codimension $c<\operatorname{ht}(P_1,\ldots,P_s,\{P_v:v\in U_i\})-s$. Then there exists $u\in(V(P_1,\ldots,P_s)\setminus W_{\mathrm{bad}}^{(s)})(k)$ with $P_y(u)\ne 0$ ($y\in Z(K)$ generic), so $(M_K,m_y)|_{A_u}$ is perfect over $A_u$, and \cite[Theorem~4.1(c) and Theorem~5.2]{Goel26BoundedNorms} transfer verbatim to $M$ at $Z$ (yielding $b_{d+n}(M)\ge\beta_d(u)+c-1$ whenever $c\ge 1$, and $b_j(M)\ge 1$ at the least and greatest nonzero homology degrees $d,D$ of $(M_K,m_y)$ for all $c\ge 0$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{Part (a).} We prove $c_{i_q}\ge r_{i_q}-r_{i_{q-1}}$ inductively for $q=1,\ldots,m$. At $q=1$, \cite[Theorem~2.2(a),(c)]{Goel26SuppCodim} and \cite[Theorem~4.1(c)]{Goel26BoundedNorms} (valid for all $h\ge 1$) give $c_{i_1}\ge\min(r_{i_1},w_0(n_1))=r_{i_1}$. For $q\ge 2$, setting $s'_{i_\ell}:=r_{i_\ell}-r_{i_{\ell-1}}$ ($1\le\ell<q$, sum $s_{q-1}=r_{i_{q-1}}\ge 1$) in \cite[Theorem~3.1]{Goel26BoundedNorms} yields a regular transgressive exterior list $y_1,\ldots,y_{s_{q-1}}$ from stages $<q$ with $\operatorname{ht}(P_1,\ldots,P_{s_{q-1}})=s_{q-1}$. Let $Z\subseteq\mathcal Z_{i_q}$ be an irreducible component of codimension $c<r_{i_q}-s_{q-1}$ with generic point $y\in Z(K)$. Let $\mathfrak p\subset k[u_1,\ldots,u_h]$ be a minimal prime of $(P_1,\ldots,P_{s_{q-1}})$ (so $\operatorname{ht}(\mathfrak p)=s_{q-1}$ by Macaulay's unmixedness theorem). Because $V(\mathfrak p)\not\subseteq W_{\mathrm{bad}}^{(s_{q-1})}$, there exists an admissible $\eta$ with $\widetilde\eta\notin\mathfrak p$. By~(A3), every lower differential before stage $q$ hits row $0$ only inside $(F_1,\ldots,F_{s_{q-1}})$ after inverting $\eta$, so taking Frobenius pullbacks puts $\pi(K_{2i_q})(u^p)$ inside $\mathfrak p$ (as $\widetilde\eta\notin\mathfrak p$ and $\mathfrak p$ is prime). Hence $\mathfrak p+(P_v:v\in U_{i_q})$ contains the Frobenius pullback of $\pi(J^{2i_q})$, giving $\operatorname{ht}(\mathfrak p+(P_v:v\in U_{i_q}))\ge r_{i_q}$. By catenarity of $k[u_1,\ldots,u_h]$, $L_{\mathfrak p}:=\{v\in U_{i_q}:P_v\in\mathfrak p\}$ has $\operatorname{codim}_{U_{i_q}}(L_{\mathfrak p})\ge r_{i_q}-s_{q-1}>c$, so $Z\not\subseteq L_{\mathfrak p}$ and $P_y\notin\mathfrak p\otimes_k K$. Since $V(\mathfrak p)(k)$ is Zariski-dense in $V(\mathfrak p)_K$ and $\widetilde\eta\notin\mathfrak p$, there exists $u\in V(\mathfrak p)(k)\setminus W_{\mathrm{bad}}^{(s_{q-1})}(k)$ with $P_y(u)\ne 0$. By Theorem~\ref{ci:nonsplit}(b), $(M_K,m_y)|_{A_u}$ is perfect over $A_u$. Since $I^{p-1}M=0$, \cite[Theorem~4.1(c)]{Goel26BoundedNorms} forces $H^*(M_K,m_y)=0$, contradicting $y\in\mathcal Z_{i_q}(K)$. Thus $c_{i_q}\ge r_{i_q}-r_{i_{q-1}}$ for all $q$, telescoping to $\sigma=h$ and $\dim_k M\ge 2^h$ via \cite[Theorem~3.1]{Goel26BoundedNorms}.
+
+\emph{Part (b).} Pick a minimal prime $\mathfrak p$ of $(P_1,\ldots,P_s)$ (height $s$ by unmixedness) with $\operatorname{ht}(\mathfrak p+(P_v:v\in U_i))\ge\operatorname{ht}(P_1,\ldots,P_s,\{P_v:v\in U_i\})$. The exact prime-avoidance argument of Part~(a) yields $u\in(V(\mathfrak p)\setminus W_{\mathrm{bad}}^{(s)})(k)$ with $P_y(u)\ne 0$, whence Theorem~\ref{ci:nonsplit}(b) gives perfection of $(M_K,m_y)|_{A_u}$ and \cite[Lemma~5.1, Theorem~4.1(c), and Theorem~5.2]{Goel26BoundedNorms} transfer verbatim to $M$ at $Z$.
+\end{proof}
+
+\section{Double-nonlinear \texorpdfstring{$Q\times Y$}{Q x Y} geometry and degree-independent flat-perturbation Chern bounds}\label{sec:double-nl}
+
+We now remove the linear-subspace ($V_{\mathrm{iso}}$) hypothesis in the $u$-factor completely, working directly on the product $X_{Q,Y}=Q\times Y$ of a smooth irreducible projective variety $Q\subseteq\mathbb P^{h-1}$ of arbitrary degree $\deg(Q)\ge 1$ (in particular a smooth complete intersection $Q\subseteq\mathbb P(V(F_1^{\mathrm{red}},\ldots,F_s^{\mathrm{red}}))$) and a smooth irreducible projective subvariety $Y\subseteq L\subseteq\mathbb P(U)$ of arbitrary degree $\deg(Y)\ge 1$.
+
+\begin{lemma}[Double-nonlinear tangent-space characterization of $\operatorname{Sing}(\mathcal H_{Q,Y})$]\label{dbl:jac}
+Let $Q\subseteq\mathbb P^{h-1}$ be a nonempty smooth irreducible closed subvariety with affine cone $\widehat Q\subseteq\mathbb A^h_k$ and homogeneous coordinate domain $A(\widehat Q)=k[u_1,\ldots,u_h]/I(\widehat Q)$. Let $L\subseteq\mathbb P(U)$ be a linear subspace with affine cone $\widehat L\subseteq U$, and let $Y\subseteq L$ be a nonempty smooth irreducible closed subvariety of codimension $c$ in $L$. Put
+\[
+r_{L,Q} \;:=\; \operatorname{ht}_{A(\widehat Q)}\bigl(F_w^{\mathrm{red}}|_{\widehat Q} : w\in\widehat L\bigr),
+\qquad
+\Delta_{Y,Q} \;:=\; r_{L,Q}-c.
+\]
+Assume $\Delta_{Y,Q}\ge 1$. Then $P_z(u)\not\equiv 0$ on $X_{Q,Y}:=Q\times Y$, so $\mathcal H_{Q,Y}:=\{(u,z)\in Q\times Y:P_z(u)=0\}\subsetneq X_{Q,Y}$ is a Cartier divisor of class $D_n H_1+H_2$ ($H_1=\operatorname{pr}_1^*c_1(\mathcal O_Q(1))$, $H_2=\operatorname{pr}_2^*c_1(\mathcal O_Y(1))$). Moreover, for every closed point $(u,z)\in\mathcal H_{Q,Y}$, writing $\widehat T_z Y\subseteq\widehat L$ for the affine tangent space of $Y\subseteq L$ at $z$ ($\operatorname{codim}_{\widehat L}(\widehat T_z Y)=c$),
+\[
+(u,z)\in\operatorname{Sing}(\mathcal H_{Q,Y})
+\quad\Longleftrightarrow\quad
+P_w(u)=0 \quad\text{for all } w\in\widehat T_z Y,
+\]
+and consequently $\Sigma:=\operatorname{Sing}(\mathcal H_{Q,Y})$ satisfies $\operatorname{codim}_{X_{Q,Y}}(\Sigma)\ge\Delta_{Y,Q}$ and $\operatorname{codim}_{\mathcal H_{Q,Y}}(\Sigma)\ge\Delta_{Y,Q}-1$ (with $\Sigma=\emptyset$ when $\Delta_{Y,Q}>\dim Q$), uniformly for every odd prime $p\ge 3$ and every $p\mid d_0$ (including pure $p$-powers $d_0=p^\nu$).
+\end{lemma}
+
+\begin{proof}
+Because $A(\widehat Q)$ is a finitely generated positively graded domain over $k$, it is universally catenary, and every homogeneous ideal generated by positive-degree forms is proper (contained in the homogeneous maximal ideal). Since the linear span of $Y$ in $\widehat L$ has codimension at most $c$ in $\widehat L$, Krull's height theorem in $A(\widehat Q)$ forces $P_z|_{\widehat Q}\not\equiv 0$ for general $z\in Y$ whenever $\Delta_{Y,Q}=r_{L,Q}-c\ge 1$.
+
+Work in a product affine chart $U_Q\times U_Y\subset Q\times Y$ around $(u,z)\in\mathcal H_{Q,Y}$ obtained by dehomogenizing one coordinate $u_{j_0}=1$ on $\mathbb P^{h-1}$ and one coordinate $z_{a_0}=1$ on $\widehat L$ (in a $k$-basis $y'_1,\ldots,y'_m$ of $\widehat L$). On $U_Q$, the pullback of each $P_{y'_a}(u)=F_{y'_a}^{\mathrm{red}}(u)^p$ to $\mathcal O_Q(U_Q)$ is the $p$-th power $(F_{y'_a}^{\mathrm{red}}|_{U_Q})^p\in\mathcal O_Q(U_Q)$, so its K\"ahler differential $d_Q((F_{y'_a}^{\mathrm{red}}|_{U_Q})^p)=p(F_{y'_a}^{\mathrm{red}}|_{U_Q})^{p-1}d_Q(F_{y'_a}^{\mathrm{red}}|_{U_Q})$ vanishes identically in $\Omega^1_{Q/k}(U_Q)$ in characteristic $p$ (regardless of $\deg(Q)$ or whether $p\mid d_0$). Thus the $T_u Q$-component of $d_{(u,z)}(P_z(u))$ vanishes identically at every $(u,z)\in\mathcal H_{Q,Y}$.
+
+For the $T_z Y$-component, let $\tilde z\in\widehat L\setminus\{0\}$ have $z_{a_0}=1$. Every $v\in T_z Y\subseteq T_z L$ is represented by $w\in\widehat T_z Y$ with $w_{a_0}=0$, and $\widehat T_z Y=k\cdot\tilde z\oplus\{w\in\widehat T_z Y:w_{a_0}=0\}$. Because $P_{z'}(u)=\sum_a z'_a P_{y'_a}(u)$ is $k$-linear in $z'\in\widehat L$, the directional derivative along $v$ is $P_w(u)$. Since $P_{\tilde z}(u)=0$, $d_z(P_z(u))|_{T_z Y}=0$ if and only if $P_w(u)=0$ for all $w\in\widehat T_z Y$.
+
+Finally, fix $z\in Y$ and choose $c$ vectors $v_1,\ldots,v_c\in\widehat L$ spanning a complement to $\widehat T_z Y$ in $\widehat L$. Because $w\mapsto F_w^{\mathrm{red}}|_{\widehat Q}$ is Frobenius-inverse-semilinear over $k=\overline{\mathbb F}_p$ (so $(F_w^{\mathrm{red}}|_{\widehat Q}:w\in\widehat L)=(F_w^{\mathrm{red}}|_{\widehat Q}:w\in\widehat T_z Y)+(F_{v_1}^{\mathrm{red}}|_{\widehat Q},\ldots,F_{v_c}^{\mathrm{red}}|_{\widehat Q})$), Krull's height theorem in the catenary positively graded domain $A(\widehat Q)$ yields
+\[
+\operatorname{ht}_{A(\widehat Q)}\bigl(F_w^{\mathrm{red}}|_{\widehat Q} : w\in\widehat T_z Y\bigr) \;\ge\; r_{L,Q}-c \;=\; \Delta_{Y,Q}.
+\]
+Thus the singular fibre $S_z=\{u\in Q:(u,z)\in\Sigma\}=Q\cap V(F_w^{\mathrm{red}}:w\in\widehat T_z Y)$ satisfies $\operatorname{codim}_Q(S_z)\ge\Delta_{Y,Q}$ (and $S_z=\emptyset$ if $\Delta_{Y,Q}>\dim Q$). Fibering $\Sigma\to Y$ gives $\dim\Sigma\le\dim Y+\dim Q-\Delta_{Y,Q}=\dim X_{Q,Y}-\Delta_{Y,Q}$, whence $\operatorname{codim}_{X_{Q,Y}}(\Sigma)\ge\Delta_{Y,Q}$ and $\operatorname{codim}_{\mathcal H_{Q,Y}}(\Sigma)\ge\Delta_{Y,Q}-1$.
+\end{proof}
+
+\begin{theorem}[Double-nonlinear $\ell$-adic Weak Lefschetz and K\"unneth injection on $Q\times Y$]\label{dbl:wl}
+Keep the setting of Lemma~\ref{dbl:jac} with $d_Q=\dim Q\ge 2k_0+1$, $d_Y=\dim Y\ge 1$, and $\Delta_{Y,Q}\ge 2k_0+2$ for an integer $k_0\ge 1$. Assume that $Q$ satisfies the projective cohomology condition
+\begin{equation}\label{eq:q-cohom}
+H_{\text{\'et}}^{2j}(Q,\,\mathbb Q_\ell(j)) \;=\; \mathbb Q_\ell\cdot H_1^j
+\qquad\text{and}\qquad
+H_{\text{\'et}}^{2j-1}(Q,\,\mathbb Q_\ell) \;=\; 0
+\qquad\text{for all } 0\le j\le k_0
+\end{equation}
+(automatic for every smooth projective complete intersection $Q\subset\mathbb P^N$ of dimension $d_Q\ge 2k_0+1$ by \cite[Expos\'e~XI, Th\'eor\`eme~1.6]{DeligneSGA7}). Put $M:=\max(0,\dim\Sigma+1)$ (taking $\dim\emptyset=-1$), and let $X':=X_{Q,Y}\cap A_1\cap\cdots\cap A_M$ be the intersection of $X_{Q,Y}=Q\times Y$ with $M$ general very ample divisors $A_1,\ldots,A_M\in|\mathcal O_{X_{Q,Y}}(1,1)|$, with $\mathcal H':=\mathcal H_{Q,Y}\cap X'$ and $\Omega':=X'\setminus\mathcal H'$. Then:
+\begin{enumerate}[leftmargin=1.8em]
+\item[\textup{(a)}] $X'$ is a smooth irreducible projective complete intersection in $X_{Q,Y}$ of dimension $d'=\dim X_{Q,Y}-M\ge 2k_0+1\ge 3$, $X'\cap\Sigma=\emptyset$, and $\mathcal H'\subset X'$ is a smooth ample hypersurface of dimension $d'-1\ge 2k_0$ and class $D_n H_1+H_2$.
+\item[\textup{(b)}] For every $0\le q\le k_0$, restriction induces an isomorphism $H_{\text{\'et}}^{2q}(X_{Q,Y},\mathbb Q_\ell(q))\xrightarrow{\sim} H_{\text{\'et}}^{2q}(X',\mathbb Q_\ell(q))$ and an exact injection
+\begin{equation}\label{eq:dbl-wl}
+\iota_q \;:\; H_{\text{\'et}}^{2q}(Y,\,\mathbb Q_\ell(q)) \;\hookrightarrow\; H_{\text{\'et}}^{2q}(\Omega',\,\mathbb Q_\ell(q))
+\end{equation}
+compatible with $\operatorname{pr}_1^*,\operatorname{pr}_2^*$ on $\Omega'$, under which $H_1=-\frac{1}{D_n}H_2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} If $\Sigma=\emptyset$, then $M=0$ and $d'=d_Q+d_Y\ge(2k_0+1)+1=2k_0+2>2k_0+1$. If $\Sigma\ne\emptyset$, Lemma~\ref{dbl:jac} gives $M=\dim\Sigma+1\le\dim X_{Q,Y}-\Delta_{Y,Q}+1$, so $d'=\dim X_{Q,Y}-M\ge\Delta_{Y,Q}-1\ge 2k_0+1\ge 3$. Since $\mathcal O_{X_{Q,Y}}(1,1)$ is the restriction of the Segre very ample line bundle on $\mathbb P^{h-1}\times L$, it is very ample on $X_{Q,Y}$. By the characteristic-free Bertini theorems \cite[Chapter~II, Theorem~8.18]{Hartshorne} (smoothness, applied to $X_{Q,Y}$ and $\mathcal H_{Q,Y}\setminus\Sigma$) and \cite[Th\'eor\`eme~6.3(4)]{Jouanolou} (irreducibility when dimension $\ge 2$), cutting by $M$ general divisors $A_1,\ldots,A_M\in|\mathcal O_{X_{Q,Y}}(1,1)|$ produces a smooth irreducible projective complete intersection $X'\subset X_{Q,Y}$ of dimension $d'\ge 2k_0+1$ disjoint from $\Sigma$, on which $\mathcal H'=\mathcal H_{Q,Y}\cap X'$ is a smooth ample hypersurface of dimension $d'-1\ge 2k_0$ and class $D_n H_1+H_2$.
+
+\emph{Part (b).} For every $0\le q\le k_0$, we have $2q<d'$ and (for $q\ge 1$) $2q-2<d'-1=\dim\mathcal H'$. By $\ell$-adic Weak Lefschetz \cite[Chapter~VI, Theorems~7.1 and~7.2]{Milne}, $H_{\text{\'et}}^{2q}(X_{Q,Y},\mathbb Z_\ell(q))\xrightarrow{\sim} H_{\text{\'et}}^{2q}(X',\mathbb Z_\ell(q))$ and $i'^*:H_{\text{\'et}}^{2q-2}(X',\mathbb Z_\ell(q-1))\xrightarrow{\sim} H_{\text{\'et}}^{2q-2}(\mathcal H',\mathbb Z_\ell(q-1))$. Passing the finite-coefficient Gysin exact sequence \cite[Chapter~VI, Section~5]{Milne} to $\varprojlim_m$ (exact since all $\mathbb Z/\ell^m$ \'etale cohomology groups are finite) and tensoring with $\mathbb Q_\ell$, the projection formula $i'_*(i'^*(\alpha))=(D_n H_1+H_2)\smile\alpha$ identifies the kernel of $H_{\text{\'et}}^{2q}(X_{Q,Y},\mathbb Q_\ell(q))\to H_{\text{\'et}}^{2q}(\Omega',\mathbb Q_\ell(q))$ as $(D_n H_1+H_2)\smile H_{\text{\'et}}^{2q-2}(X_{Q,Y},\mathbb Q_\ell(q-1))$.
+
+Because $Q$ and $Y$ are smooth projective varieties over $k=\overline{\mathbb F}_p$, the $\ell$-adic K\"unneth formula \cite[Chapter~VI, Section~8]{Milne} gives, for every $0\le q\le k_0$,
+\[
+H_{\text{\'et}}^{2q}(Q\times Y,\,\mathbb Q_\ell(q))
+\;\cong\; \bigoplus_{a+b=2q} H_{\text{\'et}}^a(Q,\,\mathbb Q_\ell)\otimes_{\mathbb Q_\ell} H_{\text{\'et}}^b(Y,\,\mathbb Q_\ell)(q)
+\;=\; \bigoplus_{j=0}^q H_{\text{\'et}}^{2(q-j)}(Y,\,\mathbb Q_\ell(q-j))\cdot H_1^j,
+\]
+where every odd-$a$ summand ($a\le 2q\le 2k_0$) vanishes by~\eqref{eq:q-cohom} and every even-$a$ summand ($a=2j$) reduces to $\mathbb Q_\ell\cdot H_1^j$ by~\eqref{eq:q-cohom}. Because $D_n\in\mathbb Q_\ell^\times$, substituting $H_1\mapsto -\frac{1}{D_n}H_2$ identifies the quotient by $(D_n H_1+H_2)$ with $H_{\text{\'et}}^{2q}(Y,\mathbb Q_\ell(q))$ for every $0\le q\le k_0$, yielding \eqref{eq:dbl-wl}.
+\end{proof}
+
+We next establish the universal degree-independent flat-perturbation norm-image Chern bounds on \emph{any} smooth projective variety $Q\subseteq\mathbb P^{h-1}$ satisfying $H_{\text{\'et}}^{2j}(Q,\mathbb Q_\ell(j))=\mathbb Q_\ell H_1^j$, removing the projective-space restriction of \cite[Theorem~17.1]{Goel26BoundedNorms}.
+
+\begin{theorem}[Degree-independent flat-perturbation norm-image Chern bounds on curved $Q$]\label{flat:curved}
+Let $Q\subseteq\mathbb P^{h-1}$ be a smooth irreducible projective variety of dimension $d_Q\ge 1$ and arbitrary degree $\deg(Q)\ge 1$ over $k=\overline{\mathbb F}_p$. Let $W$ be a finite-dimensional $k$-vector space, $\Phi(u):W\to W$ a $k[u_1,\ldots,u_h]_{p-1}$-linear family (in particular $X(u)^{p-1}|_W$) of generic rank $t\ge 1$ on $Q$, $U_{\mathrm{rk}}\subseteq Q$ the dense rank-$t$ open locus, $f:\widetilde Q\to Q$ the reduced graph closure of $U_{\mathrm{rk}}\to\operatorname{Gr}(t,W)$ in $Q\times\operatorname{Gr}(t,W)$, and $\widetilde E_1\subset W\otimes\mathcal O_{\widetilde Q}$ the tautological rank-$t$ subbundle. Fix $k_0\in\{1,\ldots,\min(t,d_Q)\}$ and assume $H_{\text{\'et}}^{2j}(Q,\mathbb Q_\ell(j))=\mathbb Q_\ell\cdot H_1^j$ for all $0\le j\le k_0$ ($H_1=c_1(\mathcal O_Q(1))$). Then for every $0\le j\le k_0$, there is a unique rational number $N_j\in\mathbb Q$ (independent of $\ell$) such that
+\begin{equation}\label{eq:curved-nj}
+\mathrm{cl}_Q\bigl(f_*(c_j(\widetilde E_1^\vee)\cap[\widetilde Q])\bigr) \;=\; N_j\,H_1^j \quad\text{in }H_{\text{\'et}}^{2j}(Q,\,\mathbb Q_\ell(j)),
+\end{equation}
+satisfying $N_0=1$ and
+\begin{equation}\label{eq:curved-bounds}
+0 \;\le\; N_j \;\le\; \binom{t}{j}(p-1)^j \qquad (1\le j\le k_0),
+\end{equation}
+completely independent of $\deg(Q)$. Consequently, $\mathrm{cl}_Q(f_*(c_j(\widetilde E_1^\vee(1))\cap[\widetilde Q]))=m_j H_1^j$ in $H_{\text{\'et}}^{2j}(Q,\mathbb Q_\ell(j))$ where $m_j=\sum_{r=0}^j\binom{t-r}{j-r}N_r\in\mathbb Q$ satisfies $\binom{t}{j}\le m_j\le\binom{t}{j}p^j$.
+\end{theorem}
+
+\begin{proof}
+Since $H_{\text{\'et}}^{2j}(Q,\mathbb Q_\ell(j))=\mathbb Q_\ell\cdot H_1^j$ and $\deg(H_1^{d_Q}\cap[Q])=\deg(Q)\ge 1$, the unique scalar $N_j\in\mathbb Q_\ell$ satisfying \eqref{eq:curved-nj} is given by
+\[
+N_j\cdot\deg(Q) \;=\; \deg\Bigl(f_*\bigl(c_j(\widetilde E_1^\vee)\cap[\widetilde Q]\bigr)\cap H_1^{d_Q-j}\Bigr) \;\in\; \mathbb Z,
+\]
+so $N_j\in\mathbb Q$ is independent of $\ell$. At $j=0$, birationality of $f$ gives $f_*([\widetilde Q])=[Q]$, hence $N_0=1$. By the splitting principle and projection formula, $m_j=\sum_{r=0}^j\binom{t-r}{j-r}N_r$, so \eqref{eq:curved-bounds} immediately yields $\binom{t}{j}\le m_j\le\binom{t}{j}p^j$.
+
+Fix $1\le j\le k_0$. Choose a $t\times t$ minor $B(u)$ of $\Phi(u)|_Q$ not identically zero on $Q$, with columns $b_1(u),\ldots,b_t(u)\in W\otimes H^0(Q,\mathcal O_Q(p-1))$ and dense open $U_B=\{u\in Q:\det B(u)\ne 0\}\subseteq U_{\mathrm{rk}}$. Over $U_B$, $f$ is an isomorphism and the dual of the column trivialization yields $B^\vee:\widetilde E_1^\vee|_{U_B}\xrightarrow{\sim}\mathcal O_{U_B}(p-1)^{\oplus t}$. Set $S_0:=\widetilde Q\setminus f^{-1}(U_B)$ ($\dim S_0\le d_Q-1$). For general $\lambda=(\lambda_1,\ldots,\lambda_{t-j+1})\in(W^\vee)^{t-j+1}$, let $D_j(\lambda)\subseteq\widetilde Q$ be the degeneracy locus where $\lambda|_{\widetilde E_1}:\mathcal O_{\widetilde Q}^{\oplus(t-j+1)}\to\widetilde E_1^\vee$ has rank $\le t-j$. Since $W^\vee\twoheadrightarrow\widetilde E_{1,x}^\vee$ is surjective at every $x\in\widetilde Q$ and matrices in $\operatorname{Mat}_{t\times(t-j+1)}(k)$ of rank $\le t-j$ have codimension $j$, incidence dimension counting gives $\dim D_j(\lambda)\le d_Q-j$ and $\dim(D_j(\lambda)\cap S_0)\le d_Q-1-j$. By Fulton's localized Porteous theorem \cite[Theorem~14.4]{Fulton} and Chow localization, $f_*(c_j(\widetilde E_1^\vee)\cap[\widetilde Q])=[\overline{D_j(\lambda)\cap U_B}]$ in $\mathrm{CH}^j(Q)$ (an effective cycle), whence $N_j\ge 0$.
+
+If $N_j=0$, \eqref{eq:curved-bounds} holds trivially; assume $N_j>0$. Since $\dim f(D_j(\lambda)\cap S_0)\le d_Q-1-j$, intersecting $Q\subseteq\mathbb P^{h-1}$ with $d_Q-j$ general hyperplanes $H'_1,\ldots,H'_{d_Q-j}\subset\mathbb P^{h-1}$ (taking $C=Q$ if $j=d_Q$) produces by Bertini's theorem \cite[Chapter~II, Theorem~8.18]{Hartshorne}, \cite[Th\'eor\`eme~6.3(4)]{Jouanolou} a smooth irreducible projective variety $C\subseteq Q$ of dimension $j$ and degree $\deg(C)=\deg(Q)$, completely disjoint from $f(D_j(\lambda)\cap S_0)$ and meeting $D_j(\lambda)\cap U_B$ properly in a finite subscheme $Z_0:=D_j(\lambda)\cap U_B\cap C$ contained in the open subset $U':=C\cap U_B\subseteq C$. Because $D_j(\lambda)\cap U_B$ is Cohen--Macaulay of pure expected codimension $j$ in smooth $U_B$ \cite[Theorem~2]{EagonNorthcott}, intersection multiplicities equal scheme-theoretic lengths \cite[Proposition~7.1]{Fulton}, giving
+\[
+\operatorname{length}(Z_0) \;=\; \deg\bigl([\overline{D_j(\lambda)\cap U_B}]\cap H_1^{d_Q-j}\bigr) \;=\; N_j\cdot\deg(Q).
+\]
+On smooth $C$, define $\sigma_0:\mathcal O_C^{\oplus(t-j+1)}\to\mathcal O_C(p-1)^{\oplus t}$ by the matrix $(\lambda_\beta(b_\alpha(u))|_C)$ of sections of $\mathcal O_C(p-1)$; under $B^\vee|_{U'}$, the degeneracy scheme $D(\sigma_0)\subset C$ satisfies $D(\sigma_0)\cap U'=Z_0$ scheme-theoretically. Because $\mathcal O_C(p-1)$ is globally generated ($p-1\ge 2$), evaluation of $H^0(C,\mathcal O_C(p-1))^{\oplus t(t-j+1)}$ is surjective onto $\operatorname{Mat}_{t\times(t-j+1)}(k)$ at every point of $C$, so a general morphism $\sigma_1:\mathcal O_C^{\oplus(t-j+1)}\to\mathcal O_C(p-1)^{\oplus t}$ satisfies $\dim D(\sigma_1)\le 0$.
+
+Consider the projective pencil $\sigma_{(\tau_0,\tau_1)}=\tau_0\sigma_0+\tau_1\sigma_1$ on $C\times\mathbb P^1_{[\tau_0:\tau_1]}$ with degeneracy scheme $\mathcal D\subset C\times\mathbb A^1_\tau$ ($\tau=\tau_1/\tau_0$). By upper semicontinuity of fibre dimension for the proper morphism to $\mathbb P^1$, there is a nonempty open $T^\circ\subseteq\mathbb A^1_\tau\setminus\{0\}$ over which every fibre $\mathcal D_\tau=D(\sigma_\tau)\subset C$ is zero-dimensional of expected codimension $j$ in smooth $C$. For every $\tau\in T^\circ$, Porteous's formula \cite[Theorem~14.4(c)]{Fulton} gives
+\[
+\operatorname{length}(\mathcal D_\tau) \;=\; \int_C c_j\bigl(\mathcal O_C(p-1)^{\oplus t}-\mathcal O_C^{\oplus(t-j+1)}\bigr) \;=\; \binom{t}{j}(p-1)^j\int_C H_1^j \;=\; \binom{t}{j}(p-1)^j\cdot\deg(Q).
+\]
+Let $\mathcal D^{\mathrm{hor}}\subseteq\mathcal D$ be the $k[\tau]$-torsion-free saturation (closure of the generic fibre). Because $C\times T^\circ$ is smooth of dimension $j+1$ and $\mathcal D|_{T^\circ}$ is cut out by maximal minors of a $t\times(t-j+1)$ matrix in expected codimension $j$, Eagon--Northcott's theorem \cite[Theorem~2]{EagonNorthcott} implies $\mathcal D|_{T^\circ}$ is Cohen--Macaulay of pure dimension $1$ with no embedded or vertical components, hence $k[\tau]$-torsion-free, so $\mathcal D^{\mathrm{hor}}|_{T^\circ}=\mathcal D|_{T^\circ}$. Since $\mathcal O_{\mathcal D^{\mathrm{hor}}}$ is $k[\tau]$-torsion-free over the smooth curve $\mathbb A^1_\tau$, $\mathcal D^{\mathrm{hor}}$ is projective and flat over $\mathbb A^1_\tau$ \cite[Chapter~III, Proposition~9.7]{Hartshorne}, so $\operatorname{length}(\mathcal D^{\mathrm{hor}}_0)=\operatorname{length}(\mathcal D_\tau)=\binom{t}{j}(p-1)^j\deg(Q)$ \cite[Chapter~III, Corollary~9.6 and Theorem~9.9]{Hartshorne}. Finally, near $Z_0\times\{0\}\subset U'\times\mathbb A^1_\tau$, upper semicontinuity provides an open neighborhood $W_0\subseteq U'\times\mathbb A^1_\tau$ on which every fibre over $\mathbb A^1_\tau$ has dimension $\le 0$, so $\mathcal D\cap W_0$ has pure expected codimension $j$ (dimension $1$) in smooth $W_0$ and is Cohen--Macaulay by \cite[Theorem~2]{EagonNorthcott}. Since $\tau=0$ cuts out the $0$-dimensional subscheme $Z_0\times\{0\}$, $\tau$ is a nonzerodivisor on $\mathcal O_{\mathcal D,z}$ for every $z\in Z_0\times\{0\}$, so $\mathcal D^{\mathrm{hor}}=\mathcal D$ near $Z_0\times\{0\}$ and $\mathcal D^{\mathrm{hor}}_0\cap U'=Z_0$ scheme-theoretically. Therefore
+\[
+N_j\cdot\deg(Q) \;=\; \operatorname{length}(Z_0) \;\le\; \operatorname{length}(\mathcal D^{\mathrm{hor}}_0) \;=\; \binom{t}{j}(p-1)^j\cdot\deg(Q).
+\]
+Dividing both sides by $\deg(Q)\ge 1$ proves \eqref{eq:curved-bounds}.
+\end{proof}
+
+\begin{lemma}[Transverse $\ell$-adic cycle-class pushforward on $\widetilde X'\to X'$]\label{dbl:push}
+Keep the hypotheses of Theorem~\ref{dbl:wl} and Theorem~\ref{flat:curved} (with $W=D'^{d+n}$, $\Phi(u)=X(u)^{p-1}|_{D'^{d+n}}$, generic rank $t_1\ge 1$ on $Q$, and $k_0\le\min(t_1,d_Q)$). Put $\widetilde X_{Q,Y}:=\widetilde Q\times Y$, $F:=f\times\operatorname{id}_Y:\widetilde X_{Q,Y}\to X_{Q,Y}$, $\widetilde X':=F^{-1}(X')_{\mathrm{red}}$, and $\pi:=F|_{\widetilde X'}:\widetilde X'\to X'$. For general $A_1,\ldots,A_M\in|\mathcal O_{X_{Q,Y}}(1,1)|$, $\widetilde X'$ is integral of dimension $d'$, $i_{X'}^!([\widetilde X_{Q,Y}])=[\widetilde X']$ in $\mathrm{CH}_{d'}(\widetilde X')$, and for every $0\le j\le k_0$,
+\begin{equation}\label{eq:dbl-push}
+\mathrm{cl}_{X'}\!\Bigl(\pi_*\bigl(c_j(\widetilde E_1^\vee(1,0))|_{\widetilde X'}\cap[\widetilde X']\bigr)\Bigr) \;=\; m_j\,H_1^j \quad\text{in }H_{\text{\'et}}^{2j}(X',\,\mathbb Q_\ell(j)),
+\end{equation}
+where $m_j=\sum_{r=0}^j\binom{t_1-r}{j-r}N_r\in\mathbb Q$ satisfies $\binom{t_1}{j}\le m_j\le\binom{t_1}{j}p^j$ with $N_0=1$ and $0\le N_r\le\binom{t_1}{r}(p-1)^r$.
+\end{lemma}
+
+\begin{proof}
+Let $D:=\dim X_{Q,Y}=\dim\widetilde X_{Q,Y}$, let $Z_{\mathrm{drop}}\subsetneq Q$ be the rank-drop locus of $X(u)^{p-1}|_{D'^{d+n}}$, and set $E_F:=F^{-1}(Z_{\mathrm{drop}}\times Y)\subsetneq\widetilde X_{Q,Y}$. Stratifying $Z_{\mathrm{drop}}\times Y$ into finitely many locally closed strata $S_\rho=\{x\in Z_{\mathrm{drop}}\times Y:\dim F^{-1}(x)=\rho\}$ gives $\dim S_\rho+\rho\le\dim E_F\le D-1$. Cutting $X_{Q,Y}$ inductively by $M$ general very ample divisors $A_1,\ldots,A_M\in|\mathcal O_{X_{Q,Y}}(1,1)|$ drops $\dim(S_\rho\cap A_1\cap\cdots\cap A_\nu)$ by $\nu$, forcing $\dim(E_F\cap F^{-1}(X'))\le d'-1<d'$. Every irreducible component of $F^{-1}(X')$ has dimension $\ge D-M=d'$ (cut out by $M$ Cartier divisors in integral $\widetilde X_{Q,Y}$), while $F$ is an isomorphism over the dense smooth irreducible open $X'\setminus(Z_{\mathrm{drop}}\times Y)$. Hence $\widetilde X'=F^{-1}(X')_{\mathrm{red}}$ is integral of dimension $d'$, and $i_{X'}^!([\widetilde X_{Q,Y}])=[\widetilde X']$ in $\mathrm{CH}_{d'}(\widetilde X')=\mathrm{CH}_{d'}(F^{-1}(X'))$ \cite[Section~1.5]{Fulton}.
+
+By flat base change along $\operatorname{pr}_1:X_{Q,Y}\to Q$ \cite[Proposition~1.7]{Fulton} and commutativity of proper pushforward with refined Gysin pullback \cite[Theorem~6.2(a)]{Fulton},
+\[
+\pi_*\bigl(c_j(\widetilde E_1^\vee(1,0))|_{\widetilde X'}\cap[\widetilde X']\bigr)
+\;=\; i_{X'}^*\Bigl(\operatorname{pr}_1^*\bigl(f_*(c_j(\widetilde E_1^\vee(1))\cap[\widetilde Q])\bigr)\Bigr)
+\quad\text{in }\mathrm{CH}^j(X').
+\]
+Applying the $\ell$-adic cycle class map $\mathrm{cl}_{X'}:\mathrm{CH}^j(X')\to H_{\text{\'et}}^{2j}(X',\mathbb Q_\ell(j))$ \cite[Chapter~VI, Section~9]{Milne}, which commutes with pullbacks along morphisms of smooth varieties ($i_{X'}^*$ and $\operatorname{pr}_1^*$), and invoking Theorem~\ref{flat:curved} immediately yields \eqref{eq:dbl-push}.
+\end{proof}
+
+\section{Multi-stage double-nonlinear sign-reinforcement and \texorpdfstring{$p$}{p}-independent linear polynomial-root obstructions}\label{sec:elim}
+
+We now combine Section~\ref{sec:nonsplit} and Section~\ref{sec:double-nl} to eliminate arbitrary-degree nonlinear components $Z\subseteq\mathcal Z_i$ directly over arbitrary-degree nonlinear complete intersections $W_{\mathrm{CI}}=V(F_1^{\mathrm{red}},\ldots,F_s^{\mathrm{red}})\subseteq\mathbb A^h_k$ across all $p\mid d_0$.
+
+\begin{lemma}[Cramer's-rule global generation and dual-Segre positivity]\label{cramer:segre}
+Let $Y\subseteq\mathbb P(U_i)$ be a smooth irreducible projective variety of dimension $d_Y\ge 1$, and let $D'\subseteq(M,m_z)$ be a $kE$-equivariant direct summand in a residue class modulo $n$ whose homology sheaf $\mathcal H^d=\ker(m_z|_{D'^d})/\operatorname{im}(m_z|_{D'^{d-n}})$ is a vector bundle of rank $a\ge 1$ everywhere on $Y$ (i.e.\ $Y\cap B_{\le d}(Z,D')=\emptyset$). Put $\mathcal E:=(\mathcal H^d)^\vee\otimes\mathcal O_Y(1)$. Suppose $D'^{d-n}\in\{0,k\}$. Then $\mathcal E$ is globally generated on $Y$, and for every $0\le r\le d_Y$,
+\begin{equation}\label{eq:segre-pos}
+(-1)^r\deg\bigl(s_r(\mathcal E)\cap H_2^{d_Y-r}\cap[Y]\bigr) \;\ge\; 0,
+\end{equation}
+with $(-1)^0\deg(s_0(\mathcal E)\cap H_2^{d_Y}\cap[Y])=\deg(Y)\ge 1$ at $r=0$.
+\end{lemma}
+
+\begin{proof}
+Since $Y\cap B_{\le d}(Z,D')=\emptyset$, the rank of $m_z|_{D'^{d-n}}$ is constant on $Y$. If $D'^{d-n}=0$, or if $D'^{d-n}=k$ with $m_z|_{D'^{d-n}}\equiv 0$ on $Y$, then $\mathcal H^d=\ker(m_z|_{D'^d})\subseteq D'^d\otimes\mathcal O_Y$ is a vector subbundle, so $\mathcal E=(\mathcal H^d)^\vee(1)$ is a quotient of globally generated $(D'^d)^\vee\otimes\mathcal O_Y(1)$. If $D'^{d-n}=k\cdot v_0$ and $m_z(v_0)\ne 0$ everywhere on $Y$, then $\mathcal Q_d:=(D'^d\otimes\mathcal O_Y)/\operatorname{im}(m_z)$ is a vector bundle containing $\mathcal H^d$ as a subbundle, and dualizing/twisting yields the exact sequence $0\to\mathcal Q_d^\vee(1)\to(D'^d)^\vee\otimes\mathcal O_Y(1)\xrightarrow{m_z(v_0)^\vee}\mathcal O_Y(2)\to 0$. In a $k$-basis $e_1,\ldots,e_b$ of $D'^d$ ($b\ge a+1\ge 2$), writing $m_z(v_0)=\sum_{\alpha=1}^b\ell_\alpha(z)e_\alpha$, the $2\times 2$ Cramer sections $\sigma_{\alpha\beta}:=\ell_\beta e_\alpha^\vee-\ell_\alpha e_\beta^\vee\in H^0(Y,\mathcal Q_d^\vee(1))$ ($\alpha\ne\beta$) span every fibre $\mathcal Q_d^\vee(1)_z$, so $\mathcal Q_d^\vee(1)$ and its quotient $\mathcal E$ are globally generated on $Y$.
+
+Let $q:P(\mathcal E^\vee)=\operatorname{Proj}(\operatorname{Sym}^\bullet\mathcal E)\to Y$ be Fulton's projective bundle \cite[Sections~3.1--3.2]{Fulton}. Since $\mathcal E$ is globally generated, $\mathcal O_{P(\mathcal E^\vee)}(1)$ and $q^*H_2$ are base-point-free on $P(\mathcal E^\vee)$, so $(-1)^r\deg(s_r(\mathcal E)\cap H_2^{d_Y-r}\cap[Y])=\deg(c_1(\mathcal O_{P(\mathcal E^\vee)}(1))^{a-1+r}\cdot(q^*H_2)^{d_Y-r}\cap[P(\mathcal E^\vee)])\ge 0$, with $\deg(Y)\ge 1$ at $r=0$.
+\end{proof}
+
+To prepare smooth complete-intersection slices $Q\subseteq\mathbb P(V(P_1,\ldots,P_s))\setminus\mathbb P(W_{\mathrm{bad}}^{(s)})$ cleanly in both Theorems~\ref{dbl:sign} and~\ref{dbl:root}, we state the Bertini slice lemma for nonlinear lower-stage complete intersections.
+
+\begin{lemma}[Smooth complete-intersection slicing of $W_{\mathrm{CI}}$]\label{ci:slice}
+Keep the multi-stage setup of Section~\ref{sec:nonsplit} ($s\ge 0$, $n=2i-1\ge 1$), let $V_{\mathrm{ker}}\subseteq k^h$ be a $k$-linear subspace of codimension $s_{\mathrm{ker}}$ in $k^h$, and suppose $W_{\mathrm{CI},V}:=V(F_1^{\mathrm{red}}|_{V_{\mathrm{ker}}},\ldots,F_s^{\mathrm{red}}|_{V_{\mathrm{ker}}})\subseteq V_{\mathrm{ker}}$ is a scheme-theoretic complete intersection of codimension $s$ in $V_{\mathrm{ker}}$ (simply $W_{\mathrm{CI},V}=V_{\mathrm{ker}}$ when $s=0$). Put $r_{\mathrm{rel},V}:=\operatorname{ht}_{A(W_{\mathrm{CI},V})}(F_v^{\mathrm{red}}|_{W_{\mathrm{CI},V}}:v\in U_i)$. Let $Z\subseteq U_i$ be an irreducible closed cone of codimension $c$ in $U_i$, and let $k_0\ge 1$ be an integer such that:
+\begin{equation}\label{eq:slice-hyp}
+r_{\mathrm{rel},V} \;\ge\; c+2k_0+2,
+\qquad
+\operatorname{codim}_{\mathbb P(W_{\mathrm{CI},V})}\!\bigl(\operatorname{Sing}(\mathbb P(W_{\mathrm{CI},V}))\cup\mathbb P(W_{\mathrm{bad}}^{(s)}\cap V_{\mathrm{ker}})\bigr) \;\ge\; c+2k_0+2,
+\end{equation}
+and $\operatorname{codim}_{\mathbb P(Z)}(\operatorname{Sing}(\mathbb P(Z))\cup B)\ge 2k_0+2$ for a proper closed subset $B\subsetneq\mathbb P(Z)$. Then:
+\begin{enumerate}[leftmargin=1.8em]
+\item[\textup{(a)}] $\mathbb P(W_{\mathrm{CI},V})$ is integral (reduced and irreducible) of dimension $h-1-s-s_{\mathrm{ker}}\ge c+2k_0+1\ge 3$. Slicing $\mathbb P(W_{\mathrm{CI},V})$ by a general $(s+c+2k_0+1)$-plane $M_Q\subseteq\mathbb P(V_{\mathrm{ker}})$ yields a smooth irreducible projective complete intersection $Q:=\mathbb P(W_{\mathrm{CI},V})\cap M_Q\subset M_Q$ of dimension $d_Q=c+2k_0+1\ge 2k_0+1\ge 3$, disjoint from $\mathbb P(W_{\mathrm{bad}}^{(s)})$, satisfying \eqref{eq:q-cohom} for $0\le j\le k_0$ and $\operatorname{ht}_{A(\widehat Q)}(F_v^{\mathrm{red}}|_{\widehat Q}:v\in U_i)=c+2k_0+2$.
+\item[\textup{(b)}] Slicing $\mathbb P(Z)$ by a general $(c+2k_0+1)$-plane $L\subseteq\mathbb P(U_i)$ yields a smooth irreducible projective variety $Y:=\mathbb P(Z)\cap L$ of dimension $d_Y=2k_0+1\ge 3$ and codimension $c$ in $L$, disjoint from $B$, with $r_{L,Q}=c+2k_0+2$ and $\Delta_{Y,Q}=r_{L,Q}-c=2k_0+2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part (a).} Since $r_{\mathrm{rel},V}\ge c+2k_0+2$ and $W_{\mathrm{CI},V}$ has dimension $h-s-s_{\mathrm{ker}}$, we have $\dim\mathbb P(W_{\mathrm{CI},V})=h-1-s-s_{\mathrm{ker}}\ge r_{\mathrm{rel},V}-1\ge c+2k_0+1\ge 3$. Because $\mathbb P(W_{\mathrm{CI},V})\subseteq\mathbb P(V_{\mathrm{ker}})$ is a projective complete intersection of dimension $\ge 1$, it is connected \cite[Chapter~III, Exercise~5.5 and Corollary~7.9]{Hartshorne} and Cohen--Macaulay ($S_2$); by \eqref{eq:slice-hyp}, $\operatorname{codim}(\operatorname{Sing})\ge 4\ge 2$ ($R_1$), so by Serre's criterion $\mathbb P(W_{\mathrm{CI},V})$ is normal and connected, hence integral. Let $d_Q:=c+2k_0+1$ and $\mu:=\dim\mathbb P(W_{\mathrm{CI},V})-d_Q\ge 0$. The base locus $B_U:=\mathbb P(W_{\mathrm{CI},V})\cap V(F_v^{\mathrm{red}}:v\in U_i)$ has codimension $r_{\mathrm{rel},V}\ge d_Q+1$ in $\mathbb P(W_{\mathrm{CI},V})$, so $\dim B_U\le\mu-1$; likewise $\dim(\operatorname{Sing}(\mathbb P(W_{\mathrm{CI},V}))\cup\mathbb P(W_{\mathrm{bad}}^{(s)}\cap V_{\mathrm{ker}}))\le\mu-1$. Cutting $\mathbb P(W_{\mathrm{CI},V})$ by $\mu$ general hyperplanes in $\mathbb P(V_{\mathrm{ker}})$ (a general $(s+d_Q)$-plane $M_Q\subseteq\mathbb P(V_{\mathrm{ker}})$) produces by Bertini's theorem \cite[Chapter~II, Theorem~8.18]{Hartshorne}, \cite[Th\'eor\`eme~6.3(4)]{Jouanolou} a smooth irreducible projective complete intersection $Q\subset M_Q\cong\mathbb P^{s+d_Q}$ of dimension $d_Q\ge 2k_0+1\ge 3$, disjoint from $\mathbb P(W_{\mathrm{bad}}^{(s)})$ and disjoint from $B_U$. Thus $Q\cap V(F_v^{\mathrm{red}}:v\in U_i)=\emptyset$, meaning $\operatorname{ht}_{A(\widehat Q)}(F_v^{\mathrm{red}}|_{\widehat Q}:v\in U_i)=\dim\widehat Q=d_Q+1=c+2k_0+2$. Because $Q\subset\mathbb P^{s+d_Q}$ is a smooth complete intersection of dimension $d_Q>2k_0$, Deligne's $\ell$-adic Weak Lefschetz theorem \cite[Expos\'e~XI, Th\'eor\`eme~1.6]{DeligneSGA7} gives $H_{\text{\'et}}^m(\mathbb P^{s+d_Q},\mathbb Z_\ell)\xrightarrow{\sim} H_{\text{\'et}}^m(Q,\mathbb Z_\ell)$ for all $m\le 2k_0$, establishing \eqref{eq:q-cohom}.
+
+\emph{Part (b).} Since $\dim U_i\ge\operatorname{ht}_{A(\widehat Q)}(F_v^{\mathrm{red}}|_{\widehat Q}:v\in U_i)=c+2k_0+2$, construct a basis $w_1,\ldots,w_{c+2k_0+2}$ of a subspace $\widehat L\subseteq U_i$ inductively over the universally catenary domain $A(\widehat Q)$: at step $j\le c+2k_0+2$, for every minimal prime $\mathfrak q$ of $(F_{w_1}^{\mathrm{red}}|_{\widehat Q},\ldots,F_{w_{j-1}}^{\mathrm{red}}|_{\widehat Q})$, $\{w\in U_i:F_w^{\mathrm{red}}|_{\widehat Q}\in\mathfrak q\}=\{w\in U_i:P_w|_{\widehat Q}\in\mathfrak q\}$ is a proper $k$-linear subspace of $U_i$, so prime avoidance supplies $w_j$ increasing height to $j$. By upper semicontinuity of fibre dimension on $\operatorname{Gr}(c+2k_0+2,U_i)$ and Bertini's theorem on $\mathbb P(Z)\setminus(\operatorname{Sing}(\mathbb P(Z))\cup B)$, a general $(c+2k_0+1)$-plane $L\subseteq\mathbb P(U_i)$ yields smooth irreducible $Y=\mathbb P(Z)\cap L$ of dimension $d_Y=2k_0+1\ge 3$ and codimension $c$ in $L$, disjoint from $B$, with $r_{L,Q}=c+2k_0+2$ and $\Delta_{Y,Q}=2k_0+2$.
+\end{proof}
+
+\begin{theorem}[Multi-stage double-nonlinear all-odd-$n\ge 1$ sign-reinforcement elimination]\label{dbl:sign}
+Keep the multi-stage setup of Section~\ref{sec:nonsplit} ($s\ge 0$, $n=2i-1\ge 1$ odd, arbitrary $p\mid d_0$). Let $Z\subseteq\mathcal Z_i\subseteq U_i$ be an irreducible closed conical subvariety of codimension $c$ in $U_i$ (arbitrary degree), let $D'\subseteq(M,m_z)$ be a $kE$-equivariant direct summand in a residue class modulo $n$ whose generic homology $(D'_K,m_y)$ ($K=k(Z)$) is nonzero with lowest nonzero homology degree $d$ and $a=\dim_K H^d(D'_K,m_y)\ge 1$. Let $V_{\mathrm{ker}}\subseteq\bigcap_{[z]\in\mathbb P(Z)\setminus B_{\le d}(Z,D')}\ker_E(H^d(D',m_z))$ be a $k$-linear subspace of codimension $s_{\mathrm{ker}}$ in $k^h$ (automatically $V_{\mathrm{ker}}=k^h$, $s_{\mathrm{ker}}=0$ when $a=1$). Suppose $W_{\mathrm{CI},V}=V(F_1^{\mathrm{red}}|_{V_{\mathrm{ker}}},\ldots,F_s^{\mathrm{red}}|_{V_{\mathrm{ker}}})\subseteq V_{\mathrm{ker}}$ is a scheme-theoretic complete intersection of codimension $s$ in $V_{\mathrm{ker}}$ with $t_1:=\max_{u\in W_{\mathrm{CI},V}}\operatorname{rank}_k(X(u)^{p-1}|_{D'^{d+n}})\le b_{d+n}(M)$, and put $\kappa:=\max(1,t_1-a+1)$. Assume:
+\begin{enumerate}[leftmargin=1.8em]
+\item[\textup{(i)}] $D'^{d-n}\in\{0,k\}$ (automatic for all $d<n$ and for $d=n$ on connected $X$);
+\item[\textup{(ii)}] $r_{\mathrm{rel},V}=\operatorname{ht}_{A(W_{\mathrm{CI},V})}(F_v^{\mathrm{red}}|_{W_{\mathrm{CI},V}}:v\in U_i)\ge c+2\kappa+2$;
+\item[\textup{(iii)}] $\operatorname{codim}_{\mathbb P(W_{\mathrm{CI},V})}(\operatorname{Sing}(\mathbb P(W_{\mathrm{CI},V}))\cup\mathbb P(W_{\mathrm{bad}}^{(s)}\cap V_{\mathrm{ker}}))\ge c+2\kappa+2$ and $\operatorname{codim}_{\mathbb P(Z)}(\operatorname{Sing}(\mathbb P(Z))\cup B_{\le d}(Z,D'))\ge 2\kappa+2$.
+\end{enumerate}
+Then no such component $Z$ exists. Symmetrically, the same elimination holds at the greatest generic nonzero homology degree $d_{\max}$ of $(D'_K,m_y)$ whenever $D'^{d_{\max}+n}\in\{0,k\}$ (replacing $B_{\le d}(Z,D')$ by the dual jump locus $B_{\ge d_{\max}}(Z,D'):=B_{\le -d_{\max}}(Z,(D')^*)$, $H^d$ by $H^{d_{\max}}$, and $t_1$ by $\max_{u\in W_{\mathrm{CI},V}}\operatorname{rank}_k(X(u)^{p-1}|_{D'^{d_{\max}-n}})$).
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that such a component $Z\subseteq\mathcal Z_i$ exists. Apply Lemma~\ref{ci:slice} at $k_0=\kappa$ (with $B=B_{\le d}(Z,D')$) to obtain the smooth irreducible projective complete intersection $Q\subseteq\mathbb P(W_{\mathrm{CI},V})\setminus\mathbb P(W_{\mathrm{bad}}^{(s)})$ of dimension $d_Q=c+2\kappa+1\ge 2\kappa+1\ge 3$ and the smooth irreducible $Y=\mathbb P(Z)\cap L$ of dimension $d_Y=2\kappa+1\ge 3$, disjoint from $B_{\le d}(Z,D')$, with $\Delta_{Y,Q}=2\kappa+2$. Since $Q\cap V(F_v^{\mathrm{red}}:v\in U_i)=\emptyset$, $\mathcal H_{Q,Y}\subsetneq Q\times Y$ is a proper Cartier divisor; at any point $(u,z)\in(Q\times Y)\setminus\mathcal H_{Q,Y}$, Theorem~\ref{ci:nonsplit}(b) gives perfection of $D'_{u,z}|_{A_u}$, and \cite[Theorem~4.1(c)]{Goel26BoundedNorms} forces $1\le a=\beta_d(u,z)\le\beta_{d+n}(u,z)\le t_Q:=\max_{u\in Q}\operatorname{rank}_k(X(u)^{p-1}|_{D'^{d+n}})\le t_1$. Thus $t_Q\ge a\ge 1$ and $\kappa_Q:=t_Q-a+1$ satisfies $1\le\kappa_Q\le\kappa$.
+
+Apply Theorem~\ref{dbl:wl} and Lemma~\ref{dbl:push} at $k_0=\kappa_Q$ (note $d_Q\ge 2\kappa+1\ge 2\kappa_Q+1$ and $\Delta_{Y,Q}=2\kappa+2\ge 2\kappa_Q+2$) to obtain the smooth irreducible complete intersection $X'\subset Q\times Y$, smooth ample $\mathcal H'=\mathcal H_{Q,Y}\cap X'$, and smooth affine open complement $\Omega'=X'\setminus\mathcal H'$ (a closed subscheme of the affine complement $(Q\times Y)\setminus\mathcal H_{Q,Y}$). By Theorem~\ref{ci:nonsplit}(b), $D'|_{\Omega'}$ (with term $D'^{d+qn}\otimes\mathcal O_{\Omega'}(0,q)$) is perfect over $\mathcal A=\bigoplus_{r=0}^{p-1}\mathcal O_{\Omega'}(-r,0)t^r$. Because $\Omega'$ is affine and reduced, $Y\cap B_{\le d}(Z,D')=\emptyset$, and $X(u)$ annihilates $\mathcal H^d$ everywhere on $\Omega'$ (since $Q\subseteq\mathbb P(V_{\mathrm{ker}})$), repeating the affine resolution and splitting argument of \cite[Proposition~6.1]{Goel26BoundedNorms} verbatim on $\Omega'$ yields a fibrewise-injective bundle map $\Psi_1:\operatorname{pr}_2^*\mathcal H^d(1,-1)\hookrightarrow D'^{d+n}\otimes\mathcal O_{\Omega'}$ landing pointwise in $X(u)^{p-1}D'^{d+n}$.
+
+Pulling back along $\pi:\widetilde\Omega'\to\Omega'$ ($\widetilde\Omega'=\pi^{-1}(\Omega')$, integral by Lemma~\ref{dbl:push}), $\pi^*\Psi_1$ factors through a fibrewise-injective bundle map $\pi^*\operatorname{pr}_2^*\mathcal H^d(1,-1)\hookrightarrow\widetilde E_1|_{\widetilde\Omega'}$ with vector-bundle cokernel $Q_{\mathrm{cok}}$ of rank $t_Q-a=\kappa_Q-1$. Dualizing and twisting by $\mathcal O_{\widetilde\Omega'}(1,0)$ gives the exact sequence of vector bundles on $\widetilde\Omega'$:
+\begin{equation}\label{eq:exact-dbl}
+0 \longrightarrow Q_{\mathrm{cok}}^\vee(1,0) \longrightarrow \widetilde E_1^\vee(1,0)\Big|_{\widetilde\Omega'} \longrightarrow \pi^*\operatorname{pr}_2^*\mathcal E \longrightarrow 0,
+\end{equation}
+where $\mathcal E=(\mathcal H^d)^\vee\otimes\mathcal O_Y(1)$. Because $\operatorname{rank}Q_{\mathrm{cok}}^\vee(1,0)=\kappa_Q-1<\kappa_Q$, we have $c_{\kappa_Q}(Q_{\mathrm{cok}}^\vee(1,0))\cap[\widetilde\Omega']=0$ in $\mathrm{CH}_{d'-\kappa_Q}(\widetilde\Omega')$. By the Whitney sum formula, pushing forward along proper $\pi|_{\widetilde\Omega'}:\widetilde\Omega'\to\Omega'$ via the projection formula gives
+\[
+0 \;=\; \sum_{r=0}^{\kappa_Q} \operatorname{pr}_2^* s_r(\mathcal E)\cdot\pi|_{\widetilde\Omega',*}\bigl(c_{\kappa_Q-r}(\widetilde E_1^\vee(1,0))|_{\widetilde\Omega'}\cap[\widetilde\Omega']\bigr)
+\quad\text{in }\mathrm{CH}^{\kappa_Q}(\Omega').
+\]
+Applying $\mathrm{cl}_{\Omega'}:\mathrm{CH}^{\kappa_Q}(\Omega')\to H_{\text{\'et}}^{2\kappa_Q}(\Omega',\mathbb Q_\ell(\kappa_Q))$ (which commutes with cup product and flat open restriction $\Omega'\hookrightarrow X'$), invoking Lemma~\ref{dbl:push} \eqref{eq:dbl-push}, and pulling back via the injection $\iota_{\kappa_Q}:H_{\text{\'et}}^{2\kappa_Q}(Y,\mathbb Q_\ell(\kappa_Q))\hookrightarrow H_{\text{\'et}}^{2\kappa_Q}(\Omega',\mathbb Q_\ell(\kappa_Q))$ of Theorem~\ref{dbl:wl}(b) ($H_1=-\frac{1}{D_n}H_2$) yields
+\[
+0 \;=\; (-1)^{\kappa_Q}\sum_{r=0}^{\kappa_Q}\frac{m_{\kappa_Q-r}}{D_n^{\kappa_Q-r}}\,H_2^{\kappa_Q-r}\smile(-1)^r\mathrm{cl}_Y\bigl(s_r(\mathcal E)\bigr)
+\quad\text{in }H_{\text{\'et}}^{2\kappa_Q}(Y,\,\mathbb Q_\ell(\kappa_Q)).
+\]
+Cupping with $H_2^{d_Y-\kappa_Q}$, taking degrees on $Y$, and multiplying by $(-1)^{\kappa_Q}$ yields
+\[
+0 \;=\; \frac{m_{\kappa_Q}}{D_n^{\kappa_Q}}\deg(Y) \;+\; \sum_{r=1}^{\kappa_Q}\frac{m_{\kappa_Q-r}}{D_n^{\kappa_Q-r}}\cdot(-1)^r\deg\bigl(s_r(\mathcal E)\cap H_2^{d_Y-r}\cap[Y]\bigr).
+\]
+By Lemma~\ref{dbl:push}, $m_j\ge\binom{t_Q}{j}\ge 1$ for $0\le j\le\kappa_Q$, and by Lemma~\ref{cramer:segre}, every summand for $r\ge 1$ is nonnegative while $\deg(Y)\ge 1$, giving $0\ge\frac{1}{D_n^{\kappa_Q}}\deg(Y)>0$, a contradiction. The symmetric statement at $d_{\max}$ follows identically on the dual complex $(D')^*$ via \cite[Remark~4.2]{Goel26BoundedNorms} (noting $\mathcal O_{\Omega'}$-duality preserves perfection over the Frobenius algebra $\mathcal A$).
+\end{proof}
+
+We next extend the reciprocal Cauchy root bound to rational coefficients $N_j\in\mathbb Q$ (required by Theorem~\ref{flat:curved} when $\deg(Q)\ge 2$) and establish the multi-stage double-nonlinear $p$-independent linear polynomial-root theorem ($n<2.89\,B$).
+
+\begin{lemma}[Rational-coefficient Cauchy root bound and $p$-independent thresholds]\label{cauchy:rat}
+Let $p\ge 3$ be an odd prime, $t_1\ge 1$, and $N_0,N_1,\ldots,N_{t_1}\in\mathbb Q$ satisfy $N_0=1$ and $0\le N_j\le\binom{t_1}{j}(p-1)^j$ for $1\le j\le t_1$. Set $P_{\mathrm{rec}}(u):=\sum_{j=0}^{t_1}N_j(u+1)^{t_1-j}\in\mathbb Q[u]$.
+\begin{enumerate}[leftmargin=1.8em]
+\item[\textup{(a)}] One has $P_{\mathrm{rec}}(0)=\sum_{j=0}^{t_1}N_j\ge 1>0$, and every complex root $u_0\in\mathbb C$ of $P_{\mathrm{rec}}(u)=0$ satisfies $|u_0|\le 1+\frac{p-1}{2^{1/t_1}-1}$.
+\item[\textup{(b)}] Setting $d_0^*(t_1):=\lfloor 1/(2^{1/t_1}-1)\rfloor$ and $n^*(t_1):=2d_0^*(t_1)-1$, for every integer $d_0\ge 1$ and $D_n=pd_0$, if $D_n\le 1+\frac{p-1}{2^{1/t_1}-1}$, then $d_0\le d_0^*(t_1)$ and $n=2d_0-1\le n^*(t_1)<\frac{2}{\ln 2}t_1<2.89\,t_1$. (For example: $n^*(1)=1$, $n^*(2)=3$, $n^*(3)=5$, $n^*(4)=9$.)
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part (a).} Clearly $P_{\mathrm{rec}}(0)=\sum_{j=0}^{t_1}N_j\ge N_0=1>0$. Put $z:=u_0+1$. If $z=0$, $|u_0|=1\le 1+\frac{p-1}{2^{1/t_1}-1}$. If $z\ne 0$, dividing $P_{\mathrm{rec}}(u_0)=0$ by $z^{t_1}$ gives $1=\bigl|-\sum_{j=1}^{t_1}N_j z^{-j}\bigr|\le\sum_{j=1}^{t_1}\binom{t_1}{j}\bigl(\frac{p-1}{|z|}\bigr)^j=(1+\frac{p-1}{|z|})^{t_1}-1$, whence $|z|\le\frac{p-1}{2^{1/t_1}-1}$ and $|u_0|\le 1+|z|\le 1+\frac{p-1}{2^{1/t_1}-1}$.
+
+\emph{Part (b).} Put $A:=1/(2^{1/t_1}-1)\ge 1$. Then $pd_0=D_n\le 1+(p-1)A=pA-(A-1)\le pA$, giving $d_0\le\lfloor A\rfloor=d_0^*(t_1)$, and $2^{1/t_1}-1>\frac{\ln 2}{t_1}$ gives $n^*(t_1)<\frac{2}{\ln 2}t_1<2.89\,t_1$.
+\end{proof}
+
+\begin{theorem}[Multi-stage double-nonlinear $p$-independent linear polynomial-root elimination]\label{dbl:root}
+Keep the setup of Theorem~\ref{dbl:sign} (arbitrary $D'^{<d}$, arbitrary $a\ge 1$, arbitrary $p\mid d_0$, $s\ge 0$), replacing $\kappa$ in hypotheses~\textup{(ii)--(iii)} by $t_1$:
+\[
+r_{\mathrm{rel},V} \;\ge\; c+2t_1+2,
+\qquad
+\operatorname{codim}_{\mathbb P(W_{\mathrm{CI},V})}\!\bigl(\operatorname{Sing}(\mathbb P(W_{\mathrm{CI},V}))\cup\mathbb P(W_{\mathrm{bad}}^{(s)}\cap V_{\mathrm{ker}})\bigr) \;\ge\; c+2t_1+2,
+\]
+and $\operatorname{codim}_{\mathbb P(Z)}(\operatorname{Sing}(\mathbb P(Z))\cup B_{\le d}(Z,D'))\ge 2t_1+2$. Let $Y=\mathbb P(Z)\cap L$ be a general $(2t_1+1)$-dimensional linear section of $\mathbb P(Z)$ of degree $\delta:=\deg(Y)=\deg(\mathbb P(Z))$.
+\begin{enumerate}[leftmargin=1.8em]
+\item[\textup{(a)}] \emph{Complete intersections ($p$-independent linear bound $n<2.89\,b_{d+n}(M)$):} Suppose that $Z=V(G_1,\ldots,G_c)\subseteq U_i$ is a scheme-theoretic complete intersection of $c\ge 0$ homogeneous forms of arbitrary positive degrees $e_1,\ldots,e_c$ ($\delta=\prod_{j=1}^c e_j$, $\delta=1$ if $c=0$). If either $a=1$ (all $p$, including $p\mid\delta$) or $p\nmid\delta$ (arbitrary $a\ge 1$), then
+\[
+d_0 \;\le\; d_0^*(t_1) \;=\; \left\lfloor\frac{1}{2^{1/t_1}-1}\right\rfloor,
+\qquad
+n \;\le\; n^*(t_1) \;=\; 2d_0^*(t_1)-1 \;<\; 2.89\,t_1 \;\le\; 2.89\,b_{d+n}(M).
+\]
+Even when $a\ge 2$ and $p\mid\delta$, putting $\delta_p:=p^{\nu_p(\delta)}$, one still has $D_n\le\delta_p^{1/a}\bigl(1+\frac{p-1}{2^{1/t_1}-1}\bigr)$.
+\item[\textup{(b)}] \emph{Arbitrary smooth $b_{2r}=1$ varieties of degree $\delta$:} More generally, if $H_{\text{\'et}}^{2r}(Y,\mathbb Q_\ell(r))=\mathbb Q_\ell\cdot H_2^r$ for all $1\le r\le a$, then $D_n\le\delta^{1/a}\bigl(1+\frac{p-1}{2^{1/t_1}-1}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $r_{\mathrm{rel},V}\ge c+2t_1+2\ge c+2$ and $\operatorname{codim}_{\mathbb P(W_{\mathrm{CI},V})}(\mathbb P(W_{\mathrm{bad}}^{(s)}\cap V_{\mathrm{ker}}))\ge c+2$, there exists a closed point $([u_0],[z_0])\in(\mathbb P(W_{\mathrm{CI},V})\setminus\mathbb P(W_{\mathrm{bad}}^{(s)}))\times(\mathbb P(Z)\setminus B_{\le d}(Z,D'))$ with $P_{z_0}(u_0)\ne 0$; Theorem~\ref{ci:nonsplit}(b) and \cite[Theorem~4.1(c)]{Goel26BoundedNorms} therefore ensure $t_1\ge a\ge 1$. Apply Lemma~\ref{ci:slice} at $k_0=t_1$ (with $B=B_{\le d}(Z,D')$) to construct $Q\subseteq\mathbb P(W_{\mathrm{CI},V})\setminus\mathbb P(W_{\mathrm{bad}}^{(s)})$ of dimension $d_Q=c+2t_1+1\ge 2t_1+1\ge 3$ and $Y=\mathbb P(Z)\cap L$ of dimension $d_Y=2t_1+1\ge 3$, disjoint from $B_{\le d}(Z,D')$, with $\Delta_{Y,Q}=2t_1+2$. Setting $t_Q:=\max_{u\in Q}\operatorname{rank}_k(X(u)^{p-1}|_{D'^{d+n}})$, the exact same perfection check on $(Q\times Y)\setminus\mathcal H_{Q,Y}$ gives $1\le a\le t_Q\le t_1$, so we invoke Theorem~\ref{dbl:wl} and Lemma~\ref{dbl:push} at $k_0=t_Q\le t_1$ (noting $d_Q\ge 2t_Q+1$, $d_Y=2t_1+1\ge 2t_Q+1\ge 3$, and $\Delta_{Y,Q}=2t_1+2\ge 2t_Q+2$). On $\widetilde\Omega'=\pi^{-1}(\Omega')$ we obtain the exact sequence \eqref{eq:exact-dbl} with $\operatorname{rank}Q_{\mathrm{cok}}^\vee(1,0)=t_Q-a$ and $\operatorname{rank}\mathcal E=a$. Hence $c_q(Q_{\mathrm{cok}}^\vee(1,0))\cap[\widetilde\Omega']=0$ in $\mathrm{CH}_{d'-q}(\widetilde\Omega')$ for every $q\in\{t_Q-a+1,\ldots,t_Q\}$. Pushing forward along $\pi|_{\widetilde\Omega'}$, applying $\mathrm{cl}_{\Omega'}$ and Lemma~\ref{dbl:push}, and pulling back via $\iota_q$ (Theorem~\ref{dbl:wl}(b)) gives
+\begin{equation}\label{eq:dbl-poly-vanish}
+\sum_{r=0}^q m_{q-r}\left(-\frac{H_2}{D_n}\right)^{q-r}\smile\mathrm{cl}_Y\bigl(s_r(\mathcal E)\bigr) \;=\; 0
+\quad\text{in }H_{\text{\'et}}^{2q}(Y,\,\mathbb Q_\ell(q))
+\end{equation}
+for every $q\in\{t_Q-a+1,\ldots,t_Q\}$.
+
+In both Part~(a) and Part~(b), $H_{\text{\'et}}^{2r}(Y,\mathbb Q_\ell(r))=\mathbb Q_\ell\cdot H_2^r$ for $0\le r\le a$ (in Part~(a), because $Y\subset L$ is a smooth complete intersection of dimension $d_Y=2t_1+1>2t_1\ge 2a$, Deligne's $\ell$-adic Weak Lefschetz theorem \cite[Expos\'e~XI, Th\'eor\`eme~1.6]{DeligneSGA7} yields $H_{\text{\'et}}^{2r}(Y,\mathbb Z_\ell(r))=\mathbb Z_\ell\cdot H_2^r$ for all $0\le r\le t_1$ and every $\ell\ne p$). Write $\mathrm{cl}_Y(c_r(\mathcal E))=r_r H_2^r$ ($r_0=1$, $r_1,\ldots,r_a\in\mathbb Q$ independent of $\ell$ since $\delta r_r=\deg(c_r(\mathcal E)\cap H_2^{d_Y-r}\cap[Y])\in\mathbb Z$):
+\begin{itemize}[leftmargin=1.5em]
+\item Always $\delta r_r\in\mathbb Z$.
+\item In Part~(a), $r_r\in\mathbb Q\cap\bigcap_{\ell\ne p}\mathbb Z_\ell=\mathbb Z[1/p]$, hence $\delta_p r_r\in\mathbb Z$ (and $r_r\in\mathbb Z$ if $p\nmid\delta$).
+\item In Part~(a) when $a=1$, since $d_Y=2t_1+1\ge 3$, Grothendieck's Lefschetz theorem \cite[Expos\'e~XII, Corollaire~3.7]{GrothendieckSGA2} gives $\operatorname{Pic}(Y)=\mathbb Z\cdot\mathcal O_Y(1)$, so $r_1\in\mathbb Z$ for every prime $p$ (including $p\mid\delta$).
+\end{itemize}
+
+Set $R(x):=\sum_{r=0}^a r_r x^r\in\mathbb Q[x]$ and $P(y):=\sum_{q=0}^{t_Q}m_q y^q\in\mathbb Q[y]$. Since $\operatorname{rank}\mathcal E=a$, $\mathrm{cl}_Y(s(\mathcal E))=R(H_2)^{-1}\bmod H_2^{t_Q+1}$ lies in $\mathbb Q[H_2]/(H_2^{t_Q+1})\subseteq H_{\text{\'et}}^{2*}(Y,\mathbb Q_\ell(*))$. Equation~\eqref{eq:dbl-poly-vanish} implies $Q_{\mathrm{poly}}(H_2)\cdot R(H_2)=P(-H_2/D_n)$ in $\mathbb Q[H_2]$ for a polynomial $Q_{\mathrm{poly}}\in\mathbb Q[H_2]$ of degree $\le t_Q-a$. Passing to the reciprocal variable $u=-D_n/H_2$, the identity $m_q=\sum_{j=0}^q\binom{t_Q-j}{q-j}N_j$ yields $u^{t_Q}P(1/u)=\sum_{j=0}^{t_Q}N_j(u+1)^{t_Q-j}=:P_{\mathrm{rec}}(u)\in\mathbb Q[u]$, while $u^a R(-D_n/u)=D_n^a\widetilde R(u/D_n)$ where $\widetilde R(x)=\sum_{r=0}^a(-1)^r r_r x^{a-r}\in\mathbb Q[x]$ is monic of degree $a$. Thus $D_n^a\widetilde R(u/D_n)\mid P_{\mathrm{rec}}(u)$ in $\mathbb Q[u]$. By Lemma~\ref{cauchy:rat}(a), $P_{\mathrm{rec}}(0)\ge 1>0$, so $\widetilde R(0)=(-1)^a r_a\ne 0$. Hence $\widetilde R$ has a complex root $x_0$ with $|x_0|\ge|r_a|^{1/a}$, and $u_0:=D_n x_0$ is a root of $P_{\mathrm{rec}}(u)=0$, giving
+\[
+D_n\cdot|r_a|^{1/a} \;\le\; |u_0| \;\le\; 1+\frac{p-1}{2^{1/t_Q}-1} \;\le\; 1+\frac{p-1}{2^{1/t_1}-1}.
+\]
+When $r_a\in\mathbb Z\setminus\{0\}$ (Part~(a) with $a=1$ or $p\nmid\delta$), $|r_a|\ge 1$ and Lemma~\ref{cauchy:rat}(b) give $d_0\le d_0^*(t_1)$ and $n\le n^*(t_1)<2.89\,t_1$; in general $|r_a|\ge\delta_p^{-1}$ in Part~(a) and $|r_a|\ge\delta^{-1}$ in Part~(b), yielding the stated bounds.
+\end{proof}
+
+\section{Nonlinear transgression-tower Carlsson rank theorems}\label{sec:towers}
+
+We assemble Sections~\ref{sec:nonsplit}--\ref{sec:elim} into headline multi-stage nonlinear Carlsson rank theorems with no $kE$-splitting of $M$, no linear subspaces in $V(P_1,\ldots,P_s)$ or $\mathcal Z_i$, no single-stage Borel vanishing, and no $p\nmid d_0$ hypothesis.
+
+\begin{theorem}[Single-stage nonlinear-base Carlsson rank theorem over arbitrary lower transgressions]\label{tower:single}
+Let $p\ge 3$ be an odd prime, $h\ge 4$, $B\ge 1$, $b_j(M)\le B$ for all $j\ge 0$, and $n=2i-1\ge 1$ odd (arbitrary $p\mid d_0$, $d_0=i$). Let $y_1,\ldots,y_s\in\bigcup_{j<i}(M^{2j-1})^E$ ($s\ge 0$) be odd transgressive classes with regular polynomial projections $P_1,\ldots,P_s$ ($\operatorname{ht}(P_1,\ldots,P_s)=s$) and lower-stage codimension sum $\min_{0\le j<i}(r_j+\sum_{j<\ell<i}c_\ell)\ge s$. Assume $r_i\ge h-3$, $W_{\mathrm{CI}}=V(F_1^{\mathrm{red}},\ldots,F_s^{\mathrm{red}})\subseteq\mathbb A^h_k$ is a scheme-theoretic complete intersection with $\operatorname{codim}_{\mathbb P(W_{\mathrm{CI}})}(\operatorname{Sing}(\mathbb P(W_{\mathrm{CI}}))\cup\mathbb P(W_{\mathrm{bad}}^{(s)}))\ge 2$, and put $r_{\mathrm{rel}}:=\operatorname{ht}_{A(W_{\mathrm{CI}})}(F_v^{\mathrm{red}}|_{W_{\mathrm{CI}}}:v\in U_i)$. Suppose $s+r_{\mathrm{rel}}\ge h-3$ and every irreducible component $Z\subseteq\mathcal Z_i$ of codimension $c<r_{\mathrm{rel}}$ satisfies either:
+\begin{itemize}[leftmargin=1.5em]
+\item the double-nonlinear sign-reinforcement hypotheses of Theorem~\ref{dbl:sign} (at $d$ or $d_{\max}$); or
+\item the double-nonlinear complete-intersection hypotheses of Theorem~\ref{dbl:root}(a) (with $a=1$ or $p\nmid\delta_Z$) and $n\ge 2\lfloor 1/(2^{1/B}-1)\rfloor+1$ (automatic whenever $n\ge 2.89\,B$).
+\end{itemize}
+Then $c_i=\operatorname{codim}_{U_i}\mathcal Z_i\ge r_{\mathrm{rel}}$, $\sigma\ge h-3$, and
+\[
+\dim_k M \;\ge\; 2^h.
+\]
+\end{theorem}
+
+\begin{proof}
+Because $t\mapsto d_0^*(t)=\lfloor 1/(2^{1/t}-1)\rfloor$ is nondecreasing, $n\ge 2d_0^*(B)+1$ implies $n>n^*(t_1)$ for every $1\le t_1\le B$ (and since both $n$ and $n^*(B)$ are odd, $n\ge 2.89\,B>n^*(B)$ forces $n\ge n^*(B)+2=2d_0^*(B)+1$). By Theorems~\ref{dbl:sign} and~\ref{dbl:root}(a), no irreducible component $Z\subseteq\mathcal Z_i$ has codimension $c<r_{\mathrm{rel}}$, so $c_i\ge r_{\mathrm{rel}}$. For every $0\le j<i$, we have $r_j+\sum_{\ell>j}c_\ell\ge(r_j+\sum_{j<\ell<i}c_\ell)+c_i\ge s+r_{\mathrm{rel}}\ge h-3$, while for every $j\ge i$, $r_j+\sum_{\ell>j}c_\ell\ge r_i\ge h-3$. Hence $\sigma\ge h-3$, and \cite[Theorem~3.1]{Goel26BoundedNorms} yields $\dim_k M\ge 2^h$.
+\end{proof}
+
+\begin{theorem}[Multi-stage nonlinear transgression-tower Carlsson rank theorem]\label{tower:full}
+Let $p\ge 3$ be an odd prime, $h\ge 4$, $B\ge 1$, and $b_j(M)\le B$ for all $j\ge 0$. Suppose there exist odd transgression degrees $n_1<n_2<\cdots<n_m$ ($n_q=2i_q-1\ge 1$, arbitrary $p\mid i_q$) with $0=r_{i_0}<r_{i_1}<\cdots<r_{i_m}$ and $r_{i_m}\ge h-3$ such that for every stage $q\in\{1,\ldots,m\}$, putting $s_{q-1}:=r_{i_{q-1}}$:
+\begin{itemize}[leftmargin=1.5em]
+\item at $q=1$ ($s_0=0$), $w_0(n_1)\ge r_{i_1}$, and every irreducible component $Z\subseteq\mathcal Z_{i_1}$ of codimension $c<r_{i_1}$ satisfies either Theorem~\ref{dbl:sign} (at $s=0$, $d$ or $d_{\max}$) or Theorem~\ref{dbl:root}(a) (with $a=1$ or $p\nmid\delta_Z$ and $n_1\ge 2d_0^*(B)+1$, automatic when $n_1\ge 2.89\,B$);
+\item for each $q\in\{2,\ldots,m\}$, for every regular transgressive exterior list $y_1,\ldots,y_{s_{q-1}}$ from stages $<q$ with regular polynomial projections $P_1,\ldots,P_{s_{q-1}}$, the scheme-theoretic complete intersection $W_{\mathrm{CI}}^{(q-1)}=V(F_1^{\mathrm{red}},\ldots,F_{s_{q-1}}^{\mathrm{red}})\subseteq\mathbb A^h_k$ has $\operatorname{codim}_{\mathbb P(W_{\mathrm{CI}}^{(q-1)})}(\operatorname{Sing}(\mathbb P(W_{\mathrm{CI}}^{(q-1)}))\cup\mathbb P(W_{\mathrm{bad}}^{(s_{q-1})}))\ge 2$ (and $W_{\mathrm{bad}}^{(s_{q-1})}\subsetneq W_{\mathrm{CI}}^{(q-1)}$), and every irreducible component $Z\subseteq\mathcal Z_{i_q}$ of codimension $c<r_{i_q}-s_{q-1}$ satisfies either Theorem~\ref{dbl:sign} (at $s=s_{q-1}$, $d$ or $d_{\max}$) or Theorem~\ref{dbl:root}(a) (with $a=1$ or $p\nmid\delta_Z$ and $n_q\ge 2d_0^*(B)+1$, automatic when $n_q\ge 2.89\,B$).
+\end{itemize}
+Then $c_{i_q}\ge r_{i_q}-r_{i_{q-1}}$ for every $q=1,\ldots,m$, whence $\sigma\ge r_{i_m}\ge h-3$ and
+\[
+\dim_k M \;\ge\; 2^h.
+\]
+\end{theorem}
+
+\begin{proof}
+We prove $c_{i_q}\ge r_{i_q}-r_{i_{q-1}}$ by induction on $q=1,\ldots,m$. At $q=1$, Theorems~\ref{dbl:sign} and~\ref{dbl:root}(a) eliminate every component of $\mathcal Z_{i_1}$ of codimension $c<r_{i_1}$, giving $c_{i_1}\ge r_{i_1}=r_{i_1}-r_{i_0}$. Now let $q\ge 2$. By induction $c_{i_\ell}\ge r_{i_\ell}-r_{i_{\ell-1}}$ for $1\le\ell<q$, so setting $s'_{i_\ell}:=r_{i_\ell}-r_{i_{\ell-1}}$ in \cite[Theorem~3.1]{Goel26BoundedNorms} produces a regular transgressive exterior list $y_1,\ldots,y_{s_{q-1}}$ from stages $<q$ with $\operatorname{ht}(P_1,\ldots,P_{s_{q-1}})=s_{q-1}$. Suppose for contradiction that an irreducible component $Z\subseteq\mathcal Z_{i_q}$ of codimension $c<r_{i_q}-s_{q-1}$ exists. By hypothesis, $Z$ satisfies either Theorem~\ref{dbl:sign} or Theorem~\ref{dbl:root}(a) (at $s=s_{q-1}$), which in particular requires $r_{\mathrm{rel},V}\ge c+4\ge 4$ and hence $\dim\mathbb P(W_{\mathrm{CI}}^{(q-1)})=h-1-s_{q-1}\ge r_{\mathrm{rel},V}-1\ge 3\ge 1$. Because $\mathbb P(W_{\mathrm{CI}}^{(q-1)})$ is a projective complete intersection of dimension $\ge 1$ with $\operatorname{codim}(\operatorname{Sing})\ge 2$, it is connected \cite[Chapter~III, Exercise~5.5 and Corollary~7.9]{Hartshorne} and normal ($R_1+S_2$), hence integral with prime ideal $\mathfrak p=I(W_{\mathrm{CI}}^{(q-1)})$ of height $s_{q-1}$. Because $W_{\mathrm{bad}}^{(s_{q-1})}\subsetneq W_{\mathrm{CI}}^{(q-1)}$, there exists an admissible $\eta$ with $\widetilde\eta\notin\mathfrak p$; by~(A3), $\pi(K_{2i_q})(u^p)\subseteq\mathfrak p$, so $\operatorname{ht}(\mathfrak p+(P_v:v\in U_{i_q}))\ge r_{i_q}$ and catenarity gives $r_{\mathrm{rel}}=\operatorname{ht}_{A(W_{\mathrm{CI}}^{(q-1)})}(F_v^{\mathrm{red}}|_{W_{\mathrm{CI}}^{(q-1)}}:v\in U_{i_q})\ge r_{i_q}-s_{q-1}$. Theorems~\ref{dbl:sign} and~\ref{dbl:root}(a) therefore rule out $Z$, proving $c_{i_q}\ge r_{i_q}-r_{i_{q-1}}$.
+
+For any integer $j\ge 0$, let $q\in\{0,1,\ldots,m\}$ be maximal with $i_q\le j$ (taking $i_0=0,r_0=0$). Then
+\[
+r_j+\sum_{\ell>j}c_\ell \;\ge\; r_{i_q}+\sum_{\nu=q+1}^m c_{i_\nu} \;\ge\; r_{i_q}+\sum_{\nu=q+1}^m(r_{i_\nu}-r_{i_{\nu-1}}) \;=\; r_{i_m} \;\ge\; h-3,
+\]
+so $\sigma\ge h-3$ and \cite[Theorem~3.1]{Goel26BoundedNorms} gives $\dim_k M\ge 2^h$.
+\end{proof}
+
+\begin{remark}[Concrete nonlinear two-stage illustration]\label{rem:example}
+Consider a free $(\mathbb Z/p)^h$-CW complex $X$ with $b_j(M)\le 3$ whose Borel spectral sequence has a single smooth quadratic lower transgression $d_4(y_1)=F_1$ ($n_1=3$, $d_1=2$, $r_2=1$, $c_2\ge 1$) and a second transgression stage at $n_2=7$ ($d_0=4$, $r_4=h\ge 14$), satisfying the localized $\Lambda(y_1)$-freeness hypotheses~\textup{(A1)--(A3)} of Section~\ref{sec:nonsplit} (without requiring $M$ to split $kE$-equivariantly over $\Lambda(y_1)$). Even if $F_1^{\mathrm{red}}$ is a higher-degree smooth form (say $n_1=2d_1-1$ with $d_1\gg h$ so $V(F_1^{\mathrm{red}})$ contains no lines at all) and $p\mid d_0$ (e.g.\ $p=3$ with $n_2=11, d_0=6$, or $p=5$ with $n_2=9, d_0=5$), Theorem~\ref{dbl:root}(a) eliminates every smooth-in-codimension nonlinear complete intersection $Z\subseteq\mathcal Z_{i_2}$ ($a=1$ or $p\nmid\delta_Z$) satisfying the codimension-slack hypotheses of Theorem~\ref{dbl:root}(a) directly on $Q\times Y$ once $n_2\ge 2d_0^*(3)+1=7$; whenever all components of codimension $c<r_{i_2}-1$ fall under Theorem~\ref{dbl:sign} or Theorem~\ref{dbl:root}(a), Theorem~\ref{tower:full} proves $\dim_k M\ge 2^h$ with zero single-stage Borel vanishing, zero $kE$-splitting, zero linear subspaces in either factor, and zero $p\nmid d_0$ assumption.
+\end{remark}
+
+\begin{remark}[Comparison with the single-factor $p\nmid d_0$ obstruction]\label{rem:comparison}
+On a single-factor hypersurface $X_0=\{Q_y(u)=0\}\subset\mathbb P(V)_K$, \cite[Remark~15.3]{Goel26BoundedNorms} constructs explicit families with $p\mid d_0$ whose singular locus has codimension $2$ in $\mathbb P^{h-1}$ (codimension $1$ in $X_0$), showing that the single-factor bound $\operatorname{codim}_{\mathbb P^{h-1}}(\operatorname{Sing}(X_0))\ge r-c$ fails for all $r-c\ge 3$ and hence that $p\nmid d_0$ is strictly necessary for single-factor high-codimension smoothness. Lemma~\ref{dbl:jac} and Theorem~\ref{dbl:wl} bypass this obstruction completely by moving to the double-nonlinear incidence hypersurface $\mathcal H_{Q,Y}\subset Q\times Y$, where $P_z(u)$ is linear in $z\in Y$ and the tangent-space height bound $\operatorname{ht}_{A(\widehat Q)}(F_w^{\mathrm{red}}|_{\widehat Q}:w\in\widehat T_z Y)\ge\Delta_{Y,Q}$ holds uniformly for all $d_0\ge 1$ (including all $p\mid d_0$) and all $\deg(Q)\ge 1$. Likewise, for $B=3$ and an arbitrary-degree smooth-in-codimension nonlinear complete intersection $Z\subseteq\mathcal Z_i$ ($a=1$ or $p\nmid\delta_Z$) satisfying the codimension-slack hypotheses of Theorem~\ref{dbl:root}(a) (even at $s=0$), Theorem~\ref{dbl:root}(a) lowers the elimination threshold from $n>2p^2$ ($p\nmid d_0$) to $n\ge 7$ (all $d_0\ge 1$, completely independent of $p$ and $\deg(Z)$).
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{Benson}
+D.~J.~Benson, \emph{Representations and Cohomology II: Cohomology of Groups and Modules}, Cambridge Studies in Adv.\ Math.\ \textbf{31}, Cambridge Univ.\ Press, Cambridge, 1991.
+
+\bibitem{Car}
+G.~Carlsson, \emph{Free $(\mathbb Z/2)^k$-actions and a problem in commutative algebra}, in \emph{Transformation Groups, Pozna\'n 1985}, Lecture Notes in Math.\ \textbf{1217}, Springer, Berlin, 1986, pp.~79--83.
+
+\bibitem{DeligneSGA7}
+P.~Deligne, \emph{Cohomologie des intersections compl\`etes}, Expos\'e~XI in \emph{Groupes de Monodromie en G\'eom\'etrie Alg\'ebrique (SGA~7~II)}, Lecture Notes in Math.\ \textbf{340}, Springer, Berlin, 1973, pp.~39--61.
+
+\bibitem{EagonNorthcott}
+J.~A.~Eagon and D.~G.~Northcott, \emph{Ideals defined by matrices and a certain complex associated with them}, Proc.\ Roy.\ Soc.\ London Ser.\ A \textbf{269} (1962), 188--204.
+
+\bibitem{Fulton}
+W.~Fulton, \emph{Intersection Theory}, 2nd ed., Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{2}, Springer, Berlin, 1998.
+
+\bibitem{Goel26ABI}
+D.~Goel, \emph{The Avramov--Buchweitz--Iyengar (2007) rank conjecture holds in characteristic $2$, even over singular local rings}, Zenodo, \texttt{doi:10.5281/zenodo.25771706} (2026).
+
+\bibitem{Goel26OddP}
+D.~Goel, \emph{Carlsson's rank conjecture holds at odd primes under transgression, cohomology generation, or cyclic norm criteria}, Zenodo, \texttt{doi:10.5281/zenodo.25778054} (2026).
+
+\bibitem{Goel26BoundedNorms}
+D.~Goel, \emph{Higher-codimension Chow obstructions settle arbitrary-block cases of Carlsson's (1986) rank conjecture}, Zenodo, \texttt{doi:10.5281/zenodo.25821280} (2026).
+
+\bibitem{Goel26PolyDeg}
+D.~Goel, \emph{Carlsson's (1986) rank conjecture holds in polynomial-degree bounded-norm cases}, Zenodo, \texttt{doi:10.5281/zenodo.25835152} (2026).
+
+\bibitem{Goel26Schubert}
+D.~Goel, \emph{Arbitrary-width and norm-free cases of Carlsson's (1986) rank conjecture hold}, Zenodo, \texttt{doi:10.5281/zenodo.25840840} (2026).
+
+\bibitem{Goel26VectorSieve}
+D.~Goel, \emph{Unrestricted-width bounded-gap cases of Carlsson's (1986) rank conjecture hold}, Zenodo, \texttt{doi:10.5281/zenodo.25844408} (2026).
+
+\bibitem{Goel26SuppCodim}
+D.~Goel, \emph{Syzygy-Slack Cases of Carlsson's (1986) Rank Conjecture Hold Beyond Borel Vanishing}, Zenodo, \texttt{doi:10.5281/zenodo.25853607} (2026).
+
+\bibitem{Goel26DivDeg}
+D.~Goel, \emph{Divisible-degree cases of Carlsson's (1986) rank conjecture hold}, Zenodo, \texttt{doi:10.5281/zenodo.25856625} (2026).
+
+\bibitem{Goel26SubH3}
+D.~Goel, \emph{Low-Height and Prime-Independent Linear Cases of Carlsson's (1986) Rank Conjecture Hold}, Zenodo, \texttt{doi:10.5281/zenodo.25861945} (2027).
+
+\bibitem{GrothendieckSGA2}
+A.~Grothendieck, \emph{Cohomologie locale des faisceaux coh\'erents et th\'eor\`emes de Lefschetz locaux et globaux} (SGA~2), North-Holland, Amsterdam, 1968.
+
+\bibitem{Hal}
+S.~Halperin, \emph{Rational homotopy and torus actions}, in \emph{Aspects of Topology}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{93}, Cambridge Univ.\ Press, Cambridge, 1985, pp.~293--306.
+
+\bibitem{Hartshorne}
+R.~Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Math.\ \textbf{52}, Springer, New York, 1977.
+
+\bibitem{IW}
+S.~B.~Iyengar and M.~E.~Walker, \emph{Examples of finite free complexes of small rank and small homology}, Acta Math.\ \textbf{221} (2018), no.~1, 143--158.
+
+\bibitem{Jouanolou}
+J.-P.~Jouanolou, \emph{Th\'eor\`emes de Bertini et applications}, Progress in Math.\ \textbf{42}, Birkh\"auser, Boston, 1983.
+
+\bibitem{Milne}
+J.~S.~Milne, \emph{\'Etale Cohomology}, Princeton Math.\ Ser.\ \textbf{33}, Princeton Univ.\ Press, Princeton, NJ, 1980.
+
+\bibitem{PW4}
+Q.~Peng and P.~Wu, \emph{The mod-$p$ toral rank conjecture and Carlsson's conjecture in rank four}, version 3.1.0, 13 December 2026, Zenodo, \texttt{doi:10.5281/zenodo.25141815}.
+
+\bibitem{PW5}
+Q.~Peng and P.~Wu, \emph{The mod-$p$ toral rank conjecture and Carlsson's conjecture in rank five with Poincar\'e duality}, version 6.1.0, 14 December 2026, \url{https://github.com/zxcipo753/carlsson-conjecture-rank-five-poincare-duality-mod-p}
+
+\bibitem{Rickard}
+J.~Rickard, \emph{Derived categories and stable equivalence}, J.\ Pure Appl.\ Algebra \textbf{61} (1989), no.~3, 303--317.
+
+\bibitem{RS}
+H.~R\"uping and M.~Stephan, \emph{Multiplicativity and nonrealizable equivariant chain complexes}, Algebr.\ Geom.\ Topol.\ \textbf{22} (2022), 2059--2097.
+
+\bibitem{VB}
+K.~VandeBogert, \emph{Carlsson's conjecture and the generalized total rank conjecture in characteristic $2$}, \texttt{arXiv:2607.22844v3} (2026).
+
+\end{thebibliography}
+
+\end{document}
