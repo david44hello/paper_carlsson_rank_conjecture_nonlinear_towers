@@ -1,0 +1,43 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+public import CarlssonTowers
+
+#print axioms CarlssonTowers.snake_regularity_ses
+#print axioms CarlssonTowers.filtration_regularity_step
+#print axioms CarlssonTowers.exact_of_contracting_homotopy
+#print axioms CarlssonTowers.exact_of_filtration_exact
+#print axioms CarlssonTowers.pow_annihilates_of_filtration
+#print axioms CarlssonTowers.rank_variety_peeling
+#print axioms CarlssonTowers.prime_of_truncPoly
+#print axioms CarlssonTowers.nonsplit_trivial_norm_tower
+#print axioms CarlssonTowers.dbl_jac_char_p_derivation_vanishes
+#print axioms CarlssonTowers.dbl_jac_tangent_iff
+#print axioms CarlssonTowers.dbl_jac_frobenius_complement_span
+#print axioms CarlssonTowers.dbl_jac_frobenius_height_bound
+#print axioms CarlssonTowers.dbl_jac_codim_arithmetic
+#print axioms CarlssonTowers.dbl_wl_dim_bounds
+#print axioms CarlssonTowers.dbl_wl_kunneth_gysin_injection
+#print axioms CarlssonTowers.dbl_push_stratification_dim
+#print axioms CarlssonTowers.ci_slice_dim_bounds
+#print axioms CarlssonTowers.ci_slice_inductive_prime_avoidance
+#print axioms CarlssonTowers.flat_curved_deg_cancel
+#print axioms CarlssonTowers.twistedChern_bounds
+#print axioms CarlssonTowers.cramer_annihilates
+#print axioms CarlssonTowers.cramer_spans_ker
+#print axioms CarlssonTowers.dbl_sign_contradiction
+#print axioms CarlssonTowers.cauchy_rat_eval_zero
+#print axioms CarlssonTowers.cauchy_rat_root_bound
+#print axioms CarlssonTowers.cauchy_rat_threshold
+#print axioms CarlssonTowers.nStar_explicit_values
+#print axioms CarlssonTowers.dbl_root_divisibility
+#print axioms CarlssonTowers.dbl_root_master_bound
+#print axioms CarlssonTowers.dbl_root_integrality_p_power
+#print axioms CarlssonTowers.dbl_root_complete_intersection_and_b2r
+#print axioms CarlssonTowers.odd_linear_threshold_implies_gt_nStar
+#print axioms CarlssonTowers.tower_single_stage
+#print axioms CarlssonTowers.tower_multi_stage_full
+#print axioms CarlssonTowers.koszul_descent_witness
+#print axioms CarlssonTowers.double_nonlinear_geom_witness
+#print axioms CarlssonTowers.cauchy_root_witness
+#print axioms CarlssonTowers.remark_5_3_tower_witness

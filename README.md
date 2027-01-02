@@ -19,6 +19,7 @@ Let p ≥ 3 be an odd prime, h ≥ 4, and E = (ℤ/p)^h act freely on a connecte
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
